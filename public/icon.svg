@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F7A5A" />
+      <stop offset="55%" stop-color="#0A5B43" />
+      <stop offset="100%" stop-color="#073D2D" />
+    </linearGradient>
+    <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAE29C" />
+      <stop offset="50%" stop-color="#D99B26" />
+      <stop offset="100%" stop-color="#F5D27B" />
+    </linearGradient>
+    <linearGradient id="crestFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#138262" />
+      <stop offset="100%" stop-color="#084835" />
+    </linearGradient>
+    <linearGradient id="pageGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF6" />
+      <stop offset="100%" stop-color="#F4ECD8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed rounded background -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+
+  <!-- Subtle outer geometric frame -->
+  <circle cx="256" cy="256" r="218" fill="none" stroke="#F8F3E6" stroke-opacity="0.14" stroke-width="2" />
+
+  <!-- Rub-el-Hizb 8-pointed star crest -->
+  <g transform="translate(256 256)">
+    <rect
+      x="-128"
+      y="-128"
+      width="256"
+      height="256"
+      rx="32"
+      fill="url(#crestFill)"
+      stroke="url(#goldStroke)"
+      stroke-width="7"
+    />
+    <rect
+      x="-128"
+      y="-128"
+      width="256"
+      height="256"
+      rx="32"
+      fill="url(#crestFill)"
+      stroke="url(#goldStroke)"
+      stroke-width="7"
+      transform="rotate(45)"
+    />
+    <circle
+      cx="0"
+      cy="0"
+      r="114"
+      fill="#084A37"
+      fill-opacity="0.72"
+      stroke="#F5D98B"
+      stroke-opacity="0.55"
+      stroke-width="3"
+    />
+
+    <!-- Stylized Open Iqra Mushaf Book -->
+    <g transform="translate(0 6)">
+      <!-- Left page -->
+      <path
+        d="M -6 -48 C -30 -54, -58 -52, -74 -40 L -74 36 C -56 26, -28 24, -6 32 Z"
+        fill="url(#pageGrad)"
+        stroke="url(#goldStroke)"
+        stroke-width="3.5"
+        stroke-linejoin="round"
+      />
+      <!-- Right page -->
+      <path
+        d="M 6 -48 C 30 -54, 58 -52, 74 -40 L 74 36 C 56 26, 28 24, 6 32 Z"
+        fill="url(#pageGrad)"
+        stroke="url(#goldStroke)"
+        stroke-width="3.5"
+        stroke-linejoin="round"
+      />
+      <!-- Center spine -->
+      <path
+        d="M 0 -46 L 0 34"
+        stroke="#0A5B43"
+        stroke-width="5"
+        stroke-linecap="round"
+      />
+      <!-- Page calligraphy rule lines (left) -->
+      <path
+        d="M -56 -22 L -20 -25 M -56 -4 L -20 -7 M -56 14 L -24 11"
+        stroke="#0D6E52"
+        stroke-opacity="0.72"
+        stroke-width="5.5"
+        stroke-linecap="round"
+      />
+      <!-- Page calligraphy rule lines (right) -->
+      <path
+        d="M 20 -25 L 56 -22 M 20 -7 L 56 -4 M 24 11 L 56 14"
+        stroke="#0D6E52"
+        stroke-opacity="0.72"
+        stroke-width="5.5"
+        stroke-linecap="round"
+      />
+      <!-- Rehal / book stand accent -->
+      <path
+        d="M -42 46 L 0 34 L 42 46"
+        fill="none"
+        stroke="url(#goldStroke)"
+        stroke-width="6.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </g>
+
+    <!-- Small golden star finial above book -->
+    <polygon
+      points="0,-82 6,-69 19,-63 6,-57 0,-44 -6,-57 -19,-63 -6,-69"
+      fill="url(#goldStroke)"
+    />
+  </g>
+</svg>

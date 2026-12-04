@@ -53,6 +53,7 @@ import { DailyProgressView } from './components/DailyProgressView';
 import { ProfileAchievementsView } from './components/ProfileAchievementsView';
 import { AudioStudioView } from './components/AudioStudioView';
 import { SplashScreen } from './components/SplashScreen';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
@@ -561,9 +562,12 @@ export default function App() {
   }, []);
 
   const splashOverlay = (
-    <AnimatePresence>
-      {showSplash && <SplashScreen key="tahsin-splash" onDone={handleDismissSplash} />}
-    </AnimatePresence>
+    <>
+      <AnimatePresence>
+        {showSplash && <SplashScreen key="tahsin-splash" onDone={handleDismissSplash} />}
+      </AnimatePresence>
+      <OfflineIndicator />
+    </>
   );
 
   if (onboardingPhase !== 'app') {

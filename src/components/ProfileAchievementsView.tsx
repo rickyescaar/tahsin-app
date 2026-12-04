@@ -13,6 +13,7 @@ import {
 import { ACHIEVEMENTS } from '../data/iqroCurriculum';
 import type { LearnerProfile } from '../types/iqro';
 import { validateProfileForm } from '../utils/iqroLogic';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface ProfileAchievementsViewProps {
   profile: LearnerProfile;
@@ -361,6 +362,7 @@ export function ProfileAchievementsView({
             </div>
           )}
           <div className="pt-3 border-t border-[#EEF2EF] space-y-2">
+            <PWAInstallButton variant="panel" />
             <button
               type="button"
               onClick={onOpenAudioStudio}

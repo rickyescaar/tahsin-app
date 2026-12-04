@@ -1,5 +1,6 @@
 import { BarChart3, BookOpen, Trophy, UserRound } from 'lucide-react';
 import type { ActiveTab, LearnerProfile } from '../types/iqro';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface TopNavProps {
   activeTab: ActiveTab;
@@ -68,8 +69,9 @@ export function TopNav({
             })}
           </nav>
 
-          {/* Zone 3: 1 primary action */}
-          <div className="shrink-0">
+          {/* Zone 3: Install PWA + Account Action */}
+          <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton variant="compact" />
             {isAuthenticated ? (
               <button
                 type="button"
