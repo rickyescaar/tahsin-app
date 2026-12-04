@@ -1,0 +1,234 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1 / Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidDateId(dateId) {
+      return dateId is string && dateId.size() == 10 && dateId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function userExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // --- Validation Blueprints (Pillar 2 & Pillar 5) ---
+    function isValidStringArray(arr, maxLen) {
+      return arr is list
+        && arr.size() <= maxLen
+        && (arr.size() == 0 || (arr[0] is string && arr[0].size() >= 1 && arr[0].size() <= 64));
+    }
+
+    function isValidLevelArray(arr) {
+      return arr is list
+        && arr.size() <= 6
+        && (arr.size() == 0 || (arr[0] is int && arr[0] >= 1 && arr[0] <= 6));
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'email', 'dailyGoalPages',
+          'unlockedLevel', 'passedLevels', 'completedPages', 'achievements',
+          'totalAudioPlays', 'totalStudyMinutes', 'currentStreak', 'longestStreak',
+          'lastActiveDate', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'photoURL', 'bio', 'dailyGoalPages',
+          'unlockedLevel', 'passedLevels', 'completedPages', 'achievements',
+          'totalAudioPlays', 'totalStudyMinutes', 'currentStreak', 'longestStreak',
+          'lastActiveDate', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && (!('bio' in data) || (data.bio is string && data.bio.size() <= 240))
+        && data.dailyGoalPages is int && data.dailyGoalPages >= 1 && data.dailyGoalPages <= 20
+        && data.unlockedLevel is int && data.unlockedLevel >= 1 && data.unlockedLevel <= 6
+        && isValidLevelArray(data.passedLevels)
+        && isValidStringArray(data.completedPages, 120)
+        && isValidStringArray(data.achievements, 30)
+        && data.totalAudioPlays is int && data.totalAudioPlays >= 0 && data.totalAudioPlays <= 100000
+        && data.totalStudyMinutes is int && data.totalStudyMinutes >= 0 && data.totalStudyMinutes <= 100000
+        && data.currentStreak is int && data.currentStreak >= 0 && data.currentStreak <= 3650
+        && data.longestStreak is int && data.longestStreak >= 0 && data.longestStreak <= 3650
+        && isValidDateId(data.lastActiveDate)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDailyLog(data, userId, dateId) {
+      return data.keys().hasAll([
+          'uid', 'date', 'pagesCompleted', 'audioListened',
+          'examsAttempted', 'examsPassed', 'studyMinutes', 'lastLevel',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'date', 'pagesCompleted', 'audioListened',
+          'examsAttempted', 'examsPassed', 'studyMinutes', 'lastLevel',
+          'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.date is string && data.date == dateId && isValidDateId(data.date)
+        && data.pagesCompleted is int && data.pagesCompleted >= 0 && data.pagesCompleted <= 50
+        && data.audioListened is int && data.audioListened >= 0 && data.audioListened <= 1000
+        && data.examsAttempted is int && data.examsAttempted >= 0 && data.examsAttempted <= 50
+        && data.examsPassed is int && data.examsPassed >= 0 && data.examsPassed <= 20
+        && data.studyMinutes is int && data.studyMinutes >= 0 && data.studyMinutes <= 1440
+        && data.lastLevel is int && data.lastLevel >= 1 && data.lastLevel <= 6
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidExamAttempt(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'level', 'passed', 'totalQuestions', 'correctAnswers',
+          'wrongAttempts', 'timeSpentSeconds', 'timeLimitSeconds', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'level', 'passed', 'totalQuestions', 'correctAnswers',
+          'wrongAttempts', 'timeSpentSeconds', 'timeLimitSeconds', 'status', 'createdAt'
+        ])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.level is int && data.level >= 1 && data.level <= 6
+        && data.passed is bool
+        && data.totalQuestions is int && data.totalQuestions >= 1 && data.totalQuestions <= 30
+        && data.correctAnswers is int && data.correctAnswers >= 0 && data.correctAnswers <= data.totalQuestions
+        && data.wrongAttempts is int && data.wrongAttempts >= 0 && data.wrongAttempts <= 200
+        && data.timeSpentSeconds is int && data.timeSpentSeconds >= 0 && data.timeSpentSeconds <= 3600
+        && data.timeLimitSeconds is int && data.timeLimitSeconds >= 30 && data.timeLimitSeconds <= 3600
+        && data.status is string && data.status.size() >= 1 && data.status.size() <= 20
+        && data.status in ['passed', 'timeout', 'abandoned']
+        && (!data.passed || (data.status == 'passed' && data.correctAnswers == data.totalQuestions))
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collection: /users/{userId} (PII Isolated, Owner-Only) ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().unlockedLevel == 1
+        && incoming().passedLevels.size() == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      // Action-Based Update Pattern with Validation Blueprint First
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Profile preferences update
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'bio', 'dailyGoalPages', 'photoURL', 'updatedAt'])
+          ||
+          // Action 2: Daily study & page completion update
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'completedPages', 'totalAudioPlays', 'totalStudyMinutes',
+              'currentStreak', 'longestStreak', 'lastActiveDate', 'achievements', 'updatedAt'
+            ])
+            && incoming().unlockedLevel == existing().unlockedLevel
+          )
+          ||
+          // Action 3: Level exam passed & sequential unlock (+1 max)
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'unlockedLevel', 'passedLevels', 'achievements', 'totalAudioPlays',
+              'totalStudyMinutes', 'currentStreak', 'longestStreak', 'lastActiveDate', 'updatedAt'
+            ])
+            && incoming().unlockedLevel >= existing().unlockedLevel
+            && incoming().unlockedLevel <= existing().unlockedLevel + 1
+          )
+        );
+
+      allow delete: if false;
+
+      // --- Subcollection: /users/{userId}/dailyLogs/{dateId} ---
+      match /dailyLogs/{dateId} {
+        allow get: if isValidId(userId) && isValidDateId(dateId) && isOwner(userId) && userExists(userId);
+        // Pillar 8: Secure list query without get()/exists() cost explosion
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidDateId(dateId)
+          && isValidDailyLog(incoming(), userId, dateId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && userExists(userId);
+
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidDateId(dateId)
+          && isValidDailyLog(incoming(), userId, dateId)
+          && incoming().uid == existing().uid
+          && incoming().date == existing().date
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'pagesCompleted', 'audioListened', 'examsAttempted',
+            'examsPassed', 'studyMinutes', 'lastLevel', 'updatedAt'
+          ])
+          && userExists(userId);
+
+        allow delete: if false;
+      }
+
+      // --- Subcollection: /users/{userId}/examAttempts/{attemptId} ---
+      match /examAttempts/{attemptId} {
+        allow get: if isValidId(userId) && isValidId(attemptId) && isOwner(userId) && userExists(userId);
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(attemptId)
+          && isValidExamAttempt(incoming(), userId)
+          && incoming().createdAt == request.time
+          && userExists(userId);
+
+        // Terminal immutable exam records
+        allow update: if false;
+        allow delete: if false;
+      }
+    }
+  }
+}
