@@ -202,45 +202,64 @@ export function ExamView({
         })}
       </div>
 
-      {/* Wordle-Style Slot Strip + Timer HUD */}
-      <div className="bg-white border-2 border-[#DDE5DF] rounded-2xl px-5 py-3.5 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5" aria-label="Progres soal ujian">
-          {levelData.examQuestions.map((q, idx) => {
-            const done = idx < examState.correctAnswers;
-            const active = examState.status === 'running' && idx === examState.currentIndex;
-            return (
-              <div
-                key={q.id}
-                className={`w-8 h-8 rounded-lg border-2 font-mono-tabular text-xs font-bold flex items-center justify-center ${
-                  done
-                    ? 'bg-[#0D6E52] border-[#094D39] text-white'
-                    : active
-                    ? 'bg-[#ECF6F2] border-[#0D6E52] text-[#0D6E52]'
-                    : 'bg-[#F4F7F5] border-[#DCE4DF] text-[#7B8E85]'
-                }`}
-              >
-                {done ? <Check className="w-4 h-4" aria-hidden="true" /> : idx + 1}
-              </div>
-            );
-          })}
+      {/* Compact Exam Progress & Timer HUD */}
+      <div className="bg-white border-2 border-[#DDE5DF] rounded-2xl px-4 py-3 flex items-center justify-between gap-3 overflow-hidden">
+        <div
+          className="flex items-center gap-2.5 min-w-0"
+          aria-label="Progres soal ujian"
+        >
+          <span
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-mono-tabular text-xs font-bold whitespace-nowrap ${
+              examState.status === 'passed'
+                ? 'bg-[#0D6E52] border-[#094D39] text-white'
+                : examState.status === 'running'
+                ? 'bg-[#ECF6F2] border-[#0D6E52]/40 text-[#0D6E52]'
+                : 'bg-[#F4F7F5] border-[#DCE4DF] text-[#4B5E56]'
+            }`}
+          >
+            {examState.status === 'passed' && (
+              <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            )}
+            <span>
+              Soal{' '}
+              {examState.status === 'passed'
+                ? examState.totalQuestions
+                : Math.min(examState.totalQuestions, examState.currentIndex + 1)}
+              /{examState.totalQuestions}
+            </span>
+          </span>
+
+          <div
+            aria-hidden="true"
+            className="hidden sm:block w-24 h-1.5 rounded-full bg-[#E6EEE9] overflow-hidden shrink-0"
+          >
+            <div
+              className="h-full rounded-full bg-[#0D6E52] transition-all duration-300"
+              style={{
+                width: `${Math.round(
+                  (examState.correctAnswers / Math.max(1, examState.totalQuestions)) * 100
+                )}%`,
+              }}
+            />
+          </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 shrink-0">
           {examState.status === 'running' && (
-            <span className="font-mono-tabular text-xs font-bold text-[#5B7067]">
+            <span className="font-mono-tabular text-xs font-bold text-[#5B7067] whitespace-nowrap">
               Salah: {examState.wrongAttempts}
             </span>
           )}
           <div
             role="timer"
             aria-live="polite"
-            className={`px-3 py-1.5 rounded-xl border-2 flex items-center gap-1.5 font-mono-tabular text-sm font-bold ${
+            className={`px-2.5 py-1.5 rounded-xl border-2 flex items-center gap-1.5 font-mono-tabular text-xs sm:text-sm font-bold whitespace-nowrap ${
               isUrgentTime
                 ? 'bg-[#FEE2E2] border-[#DC2626] text-[#B91C1C]'
                 : 'bg-[#F4F7F5] border-[#CBD7CF] text-[#13221C]'
             }`}
           >
-            <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
             <span>{formatSecondsMMSS(examState.remainingSeconds)}</span>
           </div>
         </div>
@@ -308,7 +327,7 @@ export function ExamView({
                 <div
                   dir="rtl"
                   lang="ar"
-                  className="px-8 py-4 rounded-2xl bg-[#ECF6F2] border-2 border-[#0D6E52]/25 font-arabic text-5xl font-bold text-[#13221C]"
+                  className="max-w-full px-6 py-3.5 rounded-2xl bg-[#ECF6F2] border-2 border-[#0D6E52]/25 font-mushaf text-3xl sm:text-5xl text-[#13221C]"
                 >
                   {currentQuestion.arabicDisplay}
                 </div>

@@ -109,7 +109,27 @@ export const IQRO_LEVELS: IqroLevel[] = [
           [
             tile('1-1-7', 'اَ اَ بَ', 'a - a - ba', 'Alif + Alif + Ba', 'al-halq', 'Pangkal tenggorokan ke bibir', 'Baca putus pendek: a - a - ba, jangan digabung jadi "aa".', 'Hindari memanjangkan dua Alif pertama.', 'Latihan ritme pendek'),
             tile('1-1-8', 'بَ بَ اَ', 'ba - ba - a', 'Ba + Ba + Alif', 'asy-syafatan', 'Bibir berulang ke tenggorokan', 'Ucapkan dua kali "ba" ringan lalu buka mulut "a".', 'Jangan terlalu berat menekan bibir.', 'Latihan ritme pendek'),
-            tile('1-1-9', 'اَ بَ بَ', 'a - ba - ba', 'Alif + Ba + Ba', 'asy-syafatan', 'Tenggorokan ke bibir berulang', 'Tegas 1 ketuk setiap huruf: a - ba - ba.', 'Pastikan huruf akhir tetap pendek.', 'Evaluasi Hal. 1'),
+            tile('1-1-9', 'اَ بَ بَ', 'a - ba - ba', 'Alif + Ba + Ba', 'asy-syafatan', 'Tenggorokan ke bibir berulang', 'Tegas 1 ketuk setiap huruf: a - ba - ba.', 'Pastikan huruf akhir tetap pendek.', 'Latihan ritme pendek'),
+          ],
+          [
+            tile('1-1-10', 'بَ اَ اَ', 'ba - a - a', 'Ba + Alif + Alif', 'asy-syafatan', 'Bibir ke pangkal tenggorokan berulang', 'Baca jelas pendek: ba - a - a tanpa menyeret dua huruf akhir.', 'Jangan menyambungkan dua Alif menjadi "aa".', 'Latihan pengulangan Fathah'),
+            tile('1-1-11', 'بَ بَ بَ', 'ba - ba - ba', 'Ba + Ba + Ba', 'asy-syafatan', 'Kedua bibir berulang 3×', 'Rapatkan kedua bibir ringan tiga kali dengan tempo teratur.', 'Jangan terdengar berat seperti "pa".', 'Latihan pengulangan Fathah'),
+            tile('1-1-12', 'اَ اَ اَ', 'a - a - a', 'Alif + Alif + Alif', 'al-halq', 'Pangkal tenggorokan 3×', 'Putus pendek dan bersih: a - a - a.', 'Hindari memanjangkan menjadi "aaa".', 'Latihan pengulangan Fathah'),
+          ],
+          [
+            tile('1-1-13', 'بَ اَ', 'ba - a', 'Ba + Alif cepat', 'asy-syafatan', 'Bibir ke pangkal tenggorokan', 'Baca tegas pendek dua ketukan: ba - a tanpa ragu.', 'Jangan memanjangkan huruf Alif di akhir.', 'Latihan cepat 2 huruf'),
+            tile('1-1-14', 'اَ بَ', 'a - ba', 'Alif + Ba cepat', 'al-halq', 'Pangkal tenggorokan ke bibir', 'Baca lancar kanan ke kiri: a - ba dengan ritme mantap.', 'Pastikan tiap huruf tepat 1 harakat.', 'Latihan cepat 2 huruf'),
+            tile('1-1-15', 'بَ بَ', 'ba - ba', 'Dua Ba pendek', 'asy-syafatan', 'Kedua bibir berulang', 'Rapatkan kedua bibir dua kali ringan: ba - ba.', 'Jangan ditahan seperti tasydid.', 'Latihan cepat 2 huruf'),
+          ],
+          [
+            tile('1-1-16', 'اَ اَ', 'a - a', 'Dua Alif pendek', 'al-halq', 'Pangkal tenggorokan 2×', 'Putus pendek dua huruf Alif: a - a tanpa menyeret vokal.', 'Jangan digabung menjadi "aa".', 'Latihan cepat 2 huruf'),
+            tile('1-1-17', 'اَ بَ اَ', 'a - ba - a', 'Alif + Ba + Alif', 'al-halq', 'Tenggorokan, bibir, tenggorokan', 'Baca langsung tiga ketukan pendek tanpa mengeja.', 'Jaga jarak ketukan sama rata.', 'Latihan kelancaran'),
+            tile('1-1-18', 'بَ اَ بَ', 'ba - a - ba', 'Ba + Alif + Ba', 'asy-syafatan', 'Bibir, tenggorokan, bibir', 'Pastikan huruf Alif di tengah terbaca jernih dan pendek.', 'Jangan menyambungkan menjadi "baa".', 'Latihan kelancaran'),
+          ],
+          [
+            tile('1-1-19', 'اَ اَ بَ', 'a - a - ba', 'Alif + Alif + Ba', 'al-halq', 'Tenggorokan ke bibir', 'Dua Alif pendek diikuti satu Ba pendek dengan tempo stabil.', 'Jangan menyeret huruf akhir.', 'Evaluasi Hal. 1'),
+            tile('1-1-20', 'بَ بَ اَ', 'ba - ba - a', 'Ba + Ba + Alif', 'asy-syafatan', 'Bibir ke tenggorokan', 'Baca tegas dan lancar: ba - ba - a.', 'Pastikan huruf akhir tetap 1 ketuk.', 'Evaluasi Hal. 1'),
+            tile('1-1-21', 'بَ اَ اَ', 'ba - a - a', 'Ba + Alif + Alif', 'asy-syafatan', 'Bibir ke tenggorokan', 'Akhiri latihan halaman 1 dengan tempo cepat, jelas, dan pendek.', 'Jangan memanjangkan dua Alif terakhir.', 'Evaluasi Hal. 1'),
           ],
         ],
       },
@@ -132,7 +152,27 @@ export const IQRO_LEVELS: IqroLevel[] = [
           [
             tile('1-2-7', 'ثَ بَ تَ', 'tsa - ba - ta', 'Tsa + Ba + Ta', 'al-lisan', 'Ujung gigi ke bibir & gusi', 'Pastikan ujung lidah keluar sedikit di awal (tsa), lalu bibir (ba), lalu gusi (ta).', 'Jangan tertukar jumlah titik Ta (2) dan Tsa (3).', 'Latihan pembeda titik'),
             tile('1-2-8', 'جَ ثَ اَ', 'ja - tsa - a', 'Jim + Tsa + Alif', 'al-lisan', 'Tengah lidah ke ujung gigi', 'Ucapkan Ja mantap, Tsa lembut, Alif bersih.', 'Jangan membaca Jim seperti Zai.', 'Latihan kombinasi'),
-            tile('1-2-9', 'تَ جَ ثَ', 'ta - ja - tsa', 'Ta + Jim + Tsa', 'al-lisan', 'Lidah depan-tengah-depan', 'Lancar tanpa mengeja: ta - ja - tsa.', 'Jaga setiap huruf tepat 1 ketukan.', 'Evaluasi Hal. 2'),
+            tile('1-2-9', 'تَ جَ ثَ', 'ta - ja - tsa', 'Ta + Jim + Tsa', 'al-lisan', 'Lidah depan-tengah-depan', 'Lancar tanpa mengeja: ta - ja - tsa.', 'Jaga setiap huruf tepat 1 ketukan.', 'Latihan kombinasi'),
+          ],
+          [
+            tile('1-2-10', 'تَ اَ بَ', 'ta - a - ba', 'Ta + Alif + Ba', 'al-lisan', 'Ujung lidah, tenggorokan, bibir', 'Awali dengan Ta ringan, Alif bersih, dan Ba mantap.', 'Pastikan semua huruf dibaca 1 ketuk.', 'Latihan variasi Hal. 2'),
+            tile('1-2-11', 'ثَ جَ بَ', 'tsa - ja - ba', 'Tsa + Jim + Ba', 'al-lisan', 'Ujung gigi ke tengah lidah', 'Tsa lembut dengan ujung lidah, lalu Ja mantap dan Ba.', 'Jangan membaca Tsa seperti Sa.', 'Latihan variasi Hal. 2'),
+            tile('1-2-12', 'بَ جَ تَ', 'ba - ja - ta', 'Ba + Jim + Ta', 'asy-syafatan', 'Bibir, tengah lidah, ujung lidah', 'Perhatikan titik bawah pada Ba dan Jim, titik atas dua pada Ta.', 'Jangan tertukar posisi titik Ba dan Ta.', 'Latihan pembeda titik'),
+          ],
+          [
+            tile('1-2-13', 'جَ اَ ثَ', 'ja - a - tsa', 'Jim + Alif + Tsa', 'al-lisan', 'Tengah lidah ke ujung gigi', 'Baca lancar kanan ke kiri: ja - a - tsa.', 'Hindari memanjangkan huruf akhir.', 'Latihan kelancaran'),
+            tile('1-2-14', 'ثَ تَ بَ', 'tsa - ta - ba', 'Tsa + Ta + Ba', 'al-lisan', 'Ujung gigi, gusi atas, bibir', 'Latih perpindahan cepat antara Tsa (titik 3) dan Ta (titik 2).', 'Perhatikan ketajaman pembeda Tsa vs Ta.', 'Latihan pembeda titik'),
+            tile('1-2-15', 'بَ ثَ جَ', 'ba - tsa - ja', 'Ba + Tsa + Jim', 'al-lisan', 'Bibir, ujung gigi, tengah lidah', 'Baca berurutan 1-1-1 tanpa mengeja.', 'Jaga Tsa tetap lembut.', 'Latihan kelancaran'),
+          ],
+          [
+            tile('1-2-16', 'تَ بَ جَ', 'ta - ba - ja', 'Ta + Ba + Jim', 'al-lisan', 'Ujung lidah, bibir, tengah lidah', 'Ucapkan Ta lembut, Ba mantap, Ja kuat tanpa desis.', 'Jangan melunakkan Jim.', 'Latihan kombinasi'),
+            tile('1-2-17', 'جَ بَ ثَ', 'ja - ba - tsa', 'Jim + Ba + Tsa', 'al-lisan', 'Tengah lidah, bibir, ujung gigi', 'Jaga tempo pendek merata pada ketiga huruf.', 'Jangan lupa mengeluarkan sedikit ujung lidah pada Tsa.', 'Latihan kombinasi'),
+            tile('1-2-18', 'اَ ثَ تَ', 'a - tsa - ta', 'Alif + Tsa + Ta', 'al-lisan', 'Tenggorokan ke ujung lidah', 'Bedakan cepat bunyi Tsa (3 titik) dan Ta (2 titik).', 'Jangan menyeret huruf akhir.', 'Latihan kombinasi'),
+          ],
+          [
+            tile('1-2-19', 'تَ ثَ بَ', 'ta - tsa - ba', 'Ta + Tsa + Ba', 'al-lisan', 'Ujung lidah ke bibir', 'Baca cepat dan tepat: ta - tsa - ba.', 'Jaga setiap huruf tepat satu ketuk.', 'Evaluasi Hal. 2'),
+            tile('1-2-20', 'جَ تَ ثَ', 'ja - ta - tsa', 'Jim + Ta + Tsa', 'al-lisan', 'Tengah lidah ke ujung lidah', 'Pastikan ketepatan bunyi Jim, Ta, dan Tsa tanpa ragu.', 'Jangan tertukar Ta dan Tsa.', 'Evaluasi Hal. 2'),
+            tile('1-2-21', 'بَ اَ جَ', 'ba - a - ja', 'Ba + Alif + Jim', 'asy-syafatan', 'Bibir, tenggorokan, tengah lidah', 'Penutup halaman 2: baca tegas, cepat, dan tidak dipanjangkan.', 'Jaga huruf Alif di tengah tetap bersih.', 'Evaluasi Hal. 2'),
           ],
         ],
       },
@@ -155,7 +195,27 @@ export const IQRO_LEVELS: IqroLevel[] = [
           [
             tile('1-3-7', 'دَ حَ جَ', 'da - ha - ja', 'Dal + Ha + Jim', 'al-halq', 'Ujung lidah ke tenggorokan', 'Bedakan Ha tanpa titik (حَ) dengan Jim bertitik bawah (جَ).', 'Jaga tempo pendek tanpa jeda.', 'Latihan pembeda bentuk'),
             tile('1-3-8', 'ذَ خَ تَ', 'dza - kho - ta', 'Dzal + Kho + Ta', 'al-lisan', 'Ujung gigi ke tenggorokan atas', 'Dzal bertitik satu di atas (ذَ) diikuti Kho tebal (خَ).', 'Jangan tukar Dzal dengan Za berdesis.', 'Latihan kombinasi'),
-            tile('1-3-9', 'حَ دَ ذَ', 'ha - da - dza', 'Ha + Dal + Dzal', 'al-lisan', 'Tenggorokan ke ujung lidah', 'Latih kontras langsung Dal tanpa titik dan Dzal bertitik.', 'Tetap 1 ketukan pendek per huruf.', 'Evaluasi Hal. 3'),
+            tile('1-3-9', 'حَ دَ ذَ', 'ha - da - dza', 'Ha + Dal + Dzal', 'al-lisan', 'Tenggorokan ke ujung lidah', 'Latih kontras langsung Dal tanpa titik dan Dzal bertitik.', 'Tetap 1 ketukan pendek per huruf.', 'Latihan kombinasi'),
+          ],
+          [
+            tile('1-3-10', 'خَ دَ بَ', 'kho - da - ba', 'Kho + Dal + Ba', 'al-halq', 'Tenggorokan atas, ujung lidah, bibir', 'Kho tebal, lalu Dal dan Ba tipis 1 ketuk masing-masing.', 'Jangan ikut menebalkan huruf Dal.', 'Latihan variasi Hal. 3'),
+            tile('1-3-11', 'جَ حَ خَ', 'ja - ha - kho', 'Jim + Ha + Kho', 'al-halq', 'Tiga huruf serumpun', 'Perhatikan letak titik: Jim di bawah, Ha kosong, Kho di atas.', 'Bedakan bersihnya Ha dengan serak halus Kho.', 'Pembeda bentuk Jim-Ha-Kho'),
+            tile('1-3-12', 'دَ ذَ تَ', 'da - dza - ta', 'Dal + Dzal + Ta', 'al-lisan', 'Ujung lidah & ujung gigi', 'Dal tegas di pangkal gigi, Dzal lembut di ujung gigi, Ta ringan.', 'Jangan menyamakan Dzal dengan Dal.', 'Pembeda Dal vs Dzal'),
+          ],
+          [
+            tile('1-3-13', 'ذَ حَ بَ', 'dza - ha - ba', 'Dzal + Ha + Ba', 'al-halq', 'Ujung gigi, tenggorokan, bibir', 'Baca lancar tanpa mengeja: dza - ha - ba.', 'Jaga Ha tetap jernih dari tengah tenggorokan.', 'Latihan kelancaran'),
+            tile('1-3-14', 'خَ جَ دَ', 'kho - ja - da', 'Kho + Jim + Dal', 'al-halq', 'Tenggorokan atas ke tengah lidah', 'Kho tebal, Jim mantap, Dal jelas.', 'Jangan tertukar posisi titik Kho dan Jim.', 'Latihan kelancaran'),
+            tile('1-3-15', 'حَ ثَ دَ', 'ha - tsa - da', 'Ha + Tsa + Dal', 'al-lisan', 'Tenggorokan ke ujung gigi', 'Ha bersih, Tsa lembut ujung gigi, Dal tegas.', 'Pastikan setiap huruf tepat 1 ketuk.', 'Latihan kelancaran'),
+          ],
+          [
+            tile('1-3-16', 'بَ ذَ خَ', 'ba - dza - kho', 'Ba + Dzal + Kho', 'asy-syafatan', 'Bibir, ujung gigi, tenggorokan atas', 'Baca mengalir 1-1-1: ba - dza - kho.', 'Jangan memanjangkan huruf Kho di akhir.', 'Latihan kelancaran'),
+            tile('1-3-17', 'دَ خَ حَ', 'da - kho - ha', 'Dal + Kho + Ha', 'al-halq', 'Ujung lidah ke tenggorokan', 'Kontraskan langsung Kho tebal (خَ) dengan Ha bersih (حَ).', 'Jangan menukar titik Kho dan Ha.', 'Kontras Kho vs Ha'),
+            tile('1-3-18', 'تَ دَ ذَ', 'ta - da - dza', 'Ta + Dal + Dzal', 'al-lisan', 'Ujung lidah & ujung gigi', 'Ta tipis ringan, Dal tegas, Dzal lembut di tepi gigi.', 'Jaga ritme pendek seragam.', 'Latihan kelancaran'),
+          ],
+          [
+            tile('1-3-19', 'حَ خَ ذَ', 'ha - kho - dza', 'Ha + Kho + Dzal', 'al-halq', 'Tenggorokan ke ujung gigi', 'Evaluasi pembeda Ha, Kho, dan Dzal dalam satu rangkaian.', 'Tetap cepat dan jelas 1 ketuk.', 'Evaluasi Hal. 3'),
+            tile('1-3-20', 'جَ دَ خَ', 'ja - da - kho', 'Jim + Dal + Kho', 'al-halq', 'Tengah lidah, ujung lidah, tenggorokan', 'Jim mantap, Dal tegas, Kho tebal.', 'Jangan menyeret huruf akhir.', 'Evaluasi Hal. 3'),
+            tile('1-3-21', 'ذَ دَ حَ', 'dza - da - ha', 'Dzal + Dal + Ha', 'al-lisan', 'Ujung gigi, pangkal gigi, tenggorokan', 'Penutup halaman 3: bedakan Dzal, Dal, dan Ha dengan tepat.', 'Pastikan tidak ada huruf yang dipanjangkan.', 'Evaluasi Hal. 3'),
           ],
         ],
       },
@@ -178,7 +238,27 @@ export const IQRO_LEVELS: IqroLevel[] = [
           [
             tile('1-4-7', 'زَ دَ رَ', 'za - da - ro', 'Zai + Dal + Ro', 'al-lisan', 'Ujung lidah', 'Bedakan lengkungan Zai/Ro dengan sudut siku Dal.', 'Zai berdesis tajam, Ro bergetar tunggal.', 'Latihan pembeda bentuk'),
             tile('1-4-8', 'شَ حَ سَ', 'sya - ha - sa', 'Syin + Ha + Sin', 'al-lisan', 'Tengah lidah ke tenggorokan', 'Syin bertitik tiga, Sin tanpa titik.', 'Jangan campurkan bunyi Syin dengan Tsa.', 'Latihan kombinasi'),
-            tile('1-4-9', 'رَ سَ زَ', 'ro - sa - za', 'Ro + Sin + Zai', 'al-lisan', 'Ujung lidah', 'Baca cepat 1 ketuk tiap huruf: ro - sa - za.', 'Jaga kejernihan desis Sa dan Za.', 'Evaluasi Hal. 4'),
+            tile('1-4-9', 'رَ سَ زَ', 'ro - sa - za', 'Ro + Sin + Zai', 'al-lisan', 'Ujung lidah', 'Baca cepat 1 ketuk tiap huruf: ro - sa - za.', 'Jaga kejernihan desis Sa dan Za.', 'Latihan kombinasi'),
+          ],
+          [
+            tile('1-4-10', 'شَ سَ زَ', 'sya - sa - za', 'Syin + Sin + Zai', 'al-lisan', 'Tengah lidah ke ujung lidah', 'Kontraskan angin menyebar (sya), desis tipis (sa), dan desis bergetar (za).', 'Jangan memonyongkan bibir saat membaca Sya.', 'Latihan kontras desis'),
+            tile('1-4-11', 'زَ رَ ذَ', 'za - ro - dza', 'Zai + Ro + Dzal', 'al-lisan', 'Ujung lidah & ujung gigi', 'Bedakan tajamnya Zai (za) dengan lembutnya Dzal (dza).', 'Jangan membaca Dzal dengan desis.', 'Latihan pembeda Za vs Dza'),
+            tile('1-4-12', 'سَ ثَ شَ', 'sa - tsa - sya', 'Sin + Tsa + Syin', 'al-lisan', 'Ujung lidah, ujung gigi, tengah lidah', 'Tiga bunyi yang sering tertukar: sa (desis), tsa (ujung gigi), sya (menyebar).', 'Latih perlahan lalu percepat 1 ketuk.', 'Latihan pembeda Sa-Tsa-Sya'),
+          ],
+          [
+            tile('1-4-13', 'رَ خَ زَ', 'ro - kho - za', 'Ro + Kho + Zai', 'al-halq', 'Ujung lidah & tenggorokan atas', 'Ro dan Kho tebal, lalu Zai tipis berdesis tajam.', 'Jangan menebalkan huruf Zai.', 'Latihan variasi Hal. 4'),
+            tile('1-4-14', 'شَ جَ رَ', 'sya - ja - ro', 'Syin + Jim + Ro', 'al-lisan', 'Tengah lidah ke gusi atas', 'Sya lembut menyebar, Ja mantap, Ro tebal.', 'Baca mengalir pendek 1-1-1.', 'Latihan variasi Hal. 4'),
+            tile('1-4-15', 'سَ دَ زَ', 'sa - da - za', 'Sin + Dal + Zai', 'al-lisan', 'Ujung lidah', 'Perhatikan desis tanpa getar pada Sin dan desis bergetar pada Zai.', 'Pastikan Dal di tengah tetap tegas.', 'Latihan kelancaran'),
+          ],
+          [
+            tile('1-4-16', 'زَ حَ سَ', 'za - ha - sa', 'Zai + Ha + Sin', 'al-halq', 'Ujung lidah & tengah tenggorokan', 'Za bergetar, Ha bersih, Sa tipis.', 'Jangan mencampur Ha dengan Kho.', 'Latihan kelancaran'),
+            tile('1-4-17', 'رَ تَ شَ', 'ro - ta - sya', 'Ro + Ta + Syin', 'al-lisan', 'Ujung ke tengah lidah', 'Ro tebal, Ta tipis ringan, Sya menyebar.', 'Jaga tempo pendek konsisten.', 'Latihan kelancaran'),
+            tile('1-4-18', 'سَ بَ رَ', 'sa - ba - ro', 'Sin + Ba + Ro', 'al-lisan', 'Ujung lidah, bibir, gusi atas', 'Baca langsung: sa - ba - ro tanpa ragu.', 'Jangan memanjangkan suku kata akhir.', 'Latihan kelancaran'),
+          ],
+          [
+            tile('1-4-19', 'شَ ذَ زَ', 'sya - dza - za', 'Syin + Dzal + Zai', 'al-lisan', 'Tengah lidah ke ujung lidah', 'Bedakan jelas Dzal (lembut ujung gigi) dan Zai (desis tajam).', 'Tetap 1 ketuk per huruf.', 'Evaluasi Hal. 4'),
+            tile('1-4-20', 'زَ خَ شَ', 'za - kho - sya', 'Zai + Kho + Syin', 'al-halq', 'Ujung lidah, tenggorokan, tengah lidah', 'Za tajam, Kho tebal, Sya menyebar lembut.', 'Jaga kejelasan tiap huruf.', 'Evaluasi Hal. 4'),
+            tile('1-4-21', 'سَ جَ رَ', 'sa - ja - ro', 'Sin + Jim + Ro', 'al-lisan', 'Ujung lidah ke tengah lidah', 'Evaluasi penutup halaman 4: baca lancar 1 ketuk tiap huruf.', 'Jangan getarkan Ro berlebihan.', 'Evaluasi Hal. 4'),
           ],
         ],
       },
@@ -201,7 +281,27 @@ export const IQRO_LEVELS: IqroLevel[] = [
           [
             tile('1-5-7', 'ظَ', 'zho', 'Zho', 'al-lisan', 'Ujung lidah ke tepi gigi atas + pangkal lidah naik', 'Sama posisi dengan Dzal namun pangkal lidah terangkat tebal berbunyi "zho".', 'Jangan dibaca seperti "za" tipis.', 'Fathah Tafkhim tebal'),
             tile('1-5-8', 'ضَ طَ ظَ', 'dho - tho - zho', 'Dhod + Tho + Zho', 'al-lisan', 'Tiga huruf tebal (Isti\'la)', 'Jaga mulut tetap mantap, tebal berasal dari pangkal lidah naik.', 'Jangan memonyongkan bibir saat membaca tebal.', 'Latihan huruf tebal'),
-            tile('1-5-9', 'عَ ضَ طَ', '\'a - dho - tho', '\'Ain + Dhod + Tho', 'al-halq', 'Tenggorokan ke lidah tebal', 'Awali dengan \'Ain bening lalu dua huruf tebal berurutan.', 'Jangan menukar \'Ain dengan Alif.', 'Evaluasi Hal. 5'),
+            tile('1-5-9', 'عَ ضَ طَ', '\'a - dho - tho', '\'Ain + Dhod + Tho', 'al-halq', 'Tenggorokan ke lidah tebal', 'Awali dengan \'Ain bening lalu dua huruf tebal berurutan.', 'Jangan menukar \'Ain dengan Alif.', 'Latihan kombinasi'),
+          ],
+          [
+            tile('1-5-10', 'صَ سَ ضَ', 'sho - sa - dho', 'Shod + Sin + Dhod', 'al-lisan', 'Kontras tebal-tipis desis', 'Bedakan tebalnya Shod (sho) dengan tipisnya Sin (sa), lalu Dhod di tepi lidah.', 'Jangan menebalkan huruf Sin di tengah.', 'Kontras Tafkhim vs Tarqiq'),
+            tile('1-5-11', 'طَ تَ ظَ', 'tho - ta - zho', 'Tho + Ta + Zho', 'al-lisan', 'Kontras Tho tebal & Ta tipis', 'Tho tebal tanpa angin, Ta tipis ringan, Zho tebal di ujung gigi.', 'Jangan mencampur bunyi Tho dan Ta.', 'Kontras Tafkhim vs Tarqiq'),
+            tile('1-5-12', 'عَ اَ غَ', '\'a - a - gho', '\'Ain + Alif + Ghoin', 'al-halq', 'Tengah, pangkal, ujung tenggorokan', 'Latih perbedaan langsung \'Ain (dalam), Alif (terbuka), dan Ghoin (berkumur halus).', 'Jangan menyamakan \'Ain dengan Alif.', 'Kontras tenggorokan'),
+          ],
+          [
+            tile('1-5-13', 'ضَ دَ صَ', 'dho - da - sho', 'Dhod + Dal + Shod', 'al-lisan', 'Tepi lidah vs ujung lidah', 'Dhod tebal dari sisi lidah, Dal tipis dari ujung lidah, Shod desis tebal.', 'Jangan membaca Dhod sama seperti Dal.', 'Kontras Dhod vs Dal'),
+            tile('1-5-14', 'ظَ ذَ طَ', 'zho - dza - tho', 'Zho + Dzal + Tho', 'al-lisan', 'Ujung gigi tebal vs tipis', 'Zho tebal, Dzal tipis lembut, Tho tebal mantap.', 'Jaga posisi ujung lidah pada Zho dan Dzal.', 'Kontras Zho vs Dzal'),
+            tile('1-5-15', 'غَ خَ عَ', 'gho - kho - \'a', 'Ghoin + Kho + \'Ain', 'al-halq', 'Tenggorokan atas ke tengah', 'Bedakan Ghoin (lembut) dan Kho (sedikit gesekan), akhiri \'Ain bening.', 'Jangan membaca Ghoin terlalu kasar.', 'Latihan huruf tenggorokan'),
+          ],
+          [
+            tile('1-5-16', 'صَ طَ عَ', 'sho - tho - \'a', 'Shod + Tho + \'Ain', 'al-halq', 'Lidah tebal ke tengah tenggorokan', 'Dua huruf tebal diikuti \'Ain tipis bersih.', 'Pastikan setiap huruf 1 ketukan pendek.', 'Latihan kelancaran'),
+            tile('1-5-17', 'ضَ غَ ظَ', 'dho - gho - zho', 'Dhod + Ghoin + Zho', 'al-halq', 'Tiga huruf tebal (Isti\'la)', 'Jaga pangkal lidah terangkat mantap pada ketiga huruf.', 'Jangan memonyongkan bibir.', 'Latihan huruf tebal'),
+            tile('1-5-18', 'طَ صَ رَ', 'tho - sho - ro', 'Tho + Shod + Ro', 'al-lisan', 'Lidah tebal', 'Baca cepat dan padat: tho - sho - ro.', 'Getarkan Ro cukup sekali.', 'Latihan huruf tebal'),
+          ],
+          [
+            tile('1-5-19', 'عَ حَ غَ', '\'a - ha - gho', '\'Ain + Ha + Ghoin', 'al-halq', 'Tiga huruf tenggorokan', '\'Ain dan Ha dari tengah tenggorokan, Ghoin dari ujung tenggorokan.', 'Jaga kejelasan makhraj tenggorokan.', 'Evaluasi Hal. 5'),
+            tile('1-5-20', 'ظَ زَ ضَ', 'zho - za - dho', 'Zho + Zai + Dhod', 'al-lisan', 'Kontras Zho, Zai, Dhod', 'Zho tebal di ujung gigi, Zai tipis berdesis, Dhod dari tepi lidah.', 'Jangan menukar Zho dengan Zai.', 'Evaluasi Hal. 5'),
+            tile('1-5-21', 'غَ صَ طَ', 'gho - sho - tho', 'Ghoin + Shod + Tho', 'al-halq', 'Tenggorokan & lidah tebal', 'Evaluasi penutup halaman 5: tegas, tebal, dan 1 ketuk tiap huruf.', 'Jangan menyeret huruf akhir.', 'Evaluasi Hal. 5'),
           ],
         ],
       },
@@ -224,7 +324,27 @@ export const IQRO_LEVELS: IqroLevel[] = [
           [
             tile('1-6-7', 'فَ تَ حَ', 'fa - ta - ha', 'Fa + Ta + Ha', 'al-halq', 'Bibir, ujung lidah, tengah tenggorokan', 'Baca mengalir langsung: fa - ta - ha.', 'Pastikan Ha di akhir adalah Ha pedas bersih.', 'Evaluasi kata Jilid 1'),
             tile('1-6-8', 'نَ ظَ رَ', 'na - zho - ro', 'Nun + Zho + Ro', 'al-lisan', 'Ujung lidah tipis ke tebal', 'Nun tipis, Zho tebal, Ro tebal: na - zho - ro.', 'Jangan menipiskan Zho menjadi Za.', 'Evaluasi kata Jilid 1'),
-            tile('1-6-9', 'ذَ هَ بَ', 'dza - ha - ba', 'Dzal + Ha + Ba', 'al-halq', 'Ujung gigi, pangkal tenggorokan, bibir', 'Dzal lembut, Ha lega dari dada, Ba mantap.', 'Bedakan Ha lega (هَ) dengan Ha pedas (حَ).', 'Evaluasi akhir Jilid 1'),
+            tile('1-6-9', 'ذَ هَ بَ', 'dza - ha - ba', 'Dzal + Ha + Ba', 'al-halq', 'Ujung gigi, pangkal tenggorokan, bibir', 'Dzal lembut, Ha lega dari dada, Ba mantap.', 'Bedakan Ha lega (هَ) dengan Ha pedas (حَ).', 'Evaluasi kata Jilid 1'),
+          ],
+          [
+            tile('1-6-10', 'جَ لَ سَ', 'ja - la - sa', 'Jim + Lam + Sin', 'al-lisan', 'Tengah lidah ke ujung lidah', 'Baca cepat tanpa terputus: ja - la - sa.', 'Pastikan tiap huruf pendek 1 ketuk.', 'Evaluasi kata Jilid 1'),
+            tile('1-6-11', 'نَ صَ رَ', 'na - sho - ro', 'Nun + Shod + Ro', 'al-lisan', 'Tipis ke tebal', 'Nun tipis, lalu Shod dan Ro tebal.', 'Jangan menebalkan Nun di awal.', 'Evaluasi kata Jilid 1'),
+            tile('1-6-12', 'خَ لَ قَ', 'kho - la - qo', 'Kho + Lam + Qof', 'al-halq', 'Tebal - tipis - tebal', 'Kho tebal, Lam tipis ringan, Qof tebal.', 'Jaga Lam tetap tipis di tengah.', 'Evaluasi kata Jilid 1'),
+          ],
+          [
+            tile('1-6-13', 'سَ جَ دَ', 'sa - ja - da', 'Sin + Jim + Dal', 'al-lisan', 'Ujung & tengah lidah', 'Baca lancar: sa - ja - da.', 'Jangan menyeret huruf akhir.', 'Evaluasi kata Jilid 1'),
+            tile('1-6-14', 'غَ فَ رَ', 'gho - fa - ro', 'Ghoin + Fa + Ro', 'al-halq', 'Tenggorokan atas, bibir, ujung lidah', 'Gho tebal, Fa ringan di bibir bawah, Ro tebal.', 'Pastikan titik satu pada Ghoin dan Fa.', 'Evaluasi kata Jilid 1'),
+            tile('1-6-15', 'دَ خَ لَ', 'da - kho - la', 'Dal + Kho + Lam', 'al-halq', 'Ujung lidah & tenggorokan atas', 'Dal tipis, Kho tebal, Lam tipis.', 'Jangan membaca Dal seperti Dzal.', 'Evaluasi kata Jilid 1'),
+          ],
+          [
+            tile('1-6-16', 'خَ رَ جَ', 'kho - ro - ja', 'Kho + Ro + Jim', 'al-halq', 'Tenggorokan atas ke tengah lidah', 'Kho tebal, Ro tebal, Jim mantap.', 'Jaga ketukan 1-1-1 rapi.', 'Evaluasi kata Jilid 1'),
+            tile('1-6-17', 'شَ كَ رَ', 'sya - ka - ro', 'Syin + Kaf + Ro', 'al-lisan', 'Tengah, pangkal, ujung lidah', 'Sya menyebar, Ka ringan, Ro tebal.', 'Jangan tertukar Kaf (ka) dengan Qof (qo).', 'Evaluasi kata Jilid 1'),
+            tile('1-6-18', 'صَ بَ رَ', 'sho - ba - ro', 'Shod + Ba + Ro', 'al-lisan', 'Lidah tebal, bibir, gusi atas', 'Shod tebal, Ba tipis di bibir, Ro tebal.', 'Jangan ikut menebalkan huruf Ba.', 'Evaluasi kata Jilid 1'),
+          ],
+          [
+            tile('1-6-19', 'ضَ رَ بَ', 'dho - ro - ba', 'Dhod + Ro + Ba', 'al-lisan', 'Tepi lidah, gusi atas, bibir', 'Dhod dari sisi lidah, Ro tebal, Ba ringan.', 'Tetap 1 harakat tiap huruf.', 'Evaluasi akhir Jilid 1'),
+            tile('1-6-20', 'حَ مَ دَ', 'ha - ma - da', 'Ha + Mim + Dal', 'al-halq', 'Tengah tenggorokan, bibir, ujung lidah', 'Ha pedas bersih, Mim ringan, Dal tegas.', 'Bedakan Ha pedas dengan Ha besar.', 'Evaluasi akhir Jilid 1'),
+            tile('1-6-21', 'وَ عَ دَ', 'wa - \'a - da', 'Waw + \'Ain + Dal', 'asy-syafatan', 'Bibir bulat, tengah tenggorokan, ujung lidah', 'Bulatkan bibir di Wa, jernihkan \'Ain, akhiri Dal tegas.', 'Siap lanjut Ujian Jilid 1!', 'Evaluasi akhir Jilid 1'),
           ],
         ],
       },
@@ -347,6 +467,26 @@ export const IQRO_LEVELS: IqroLevel[] = [
             tile('2-1-5', 'نَصَرَ', 'nashoro', 'Nun + Shod + Ro', 'al-lisan', 'Lidah & Tafkhim', 'Nun tipis (na), lalu Shod dan Ro dibaca tebal (sho-ro).', 'Huruf Ro tidak bisa disambung ke huruf setelahnya.', 'Kata kerja dasar'),
             tile('2-1-6', 'كَتَبَ', 'kataba', 'Kaf + Ta + Ba', 'al-lisan', 'Pangkal lidah ke bibir', 'Perhatikan bentuk Kaf di awal kata berubah menjadi seperti lengkungan condong.', 'Kenali bentuk khas Kaf awal.', 'Kata bersambung'),
           ],
+          [
+            tile('2-1-7', 'نَتَ', 'nata', 'Nun + Ta bersambung', 'al-lisan', 'Ujung lidah', 'Nun awal bertitik satu di atas, Ta akhir bertitik dua di atas.', 'Jangan tertukar dengan Ba-ta (بَتَ).', 'Pembeda titik sambung'),
+            tile('2-1-8', 'ثَبَتَ', 'tsabata', 'Tsa + Ba + Ta', 'al-lisan', 'Ujung gigi, bibir, pangkal gigi', 'Baca lancar tiga huruf bersambung: tsa-ba-ta.', 'Hitung titiknya: 3 atas, 1 bawah, 2 atas.', 'Tiga huruf bersambung'),
+            tile('2-1-9', 'نَبَتَ', 'nabata', 'Nun + Ba + Ta', 'al-lisan', 'Ujung lidah & bibir', 'Nun (1 atas), Ba (1 bawah), Ta (2 atas).', 'Jangan ragu saat mengenali titik di tengah.', 'Tiga huruf bersambung'),
+          ],
+          [
+            tile('2-1-10', 'بَيَنَ', 'bayana', 'Ba + Ya + Nun', 'al-lisan', 'Bibir, tengah lidah, ujung lidah', 'Ya di tengah bertitik dua di bawah (ـيـ).', 'Bedakan Ya tengah (2 bawah) dengan Ta tengah (2 atas).', 'Bentuk tengah Ya'),
+            tile('2-1-11', 'تَرَكَ', 'taroka', 'Ta + Ro + Kaf', 'al-lisan', 'Ujung lidah ke pangkal lidah', 'Ro memutus sambungan sehingga Kaf berdiri utuh di akhir.', 'Ro Fathah dibaca tebal.', 'Huruf pemutus sambungan'),
+            tile('2-1-12', 'صَبَرَ', 'shobaro', 'Shod + Ba + Ro', 'al-lisan', 'Tebal - tipis - tebal', 'Shod tebal, Ba tipis di tengah, Ro tebal di akhir.', 'Jangan menebalkan huruf Ba.', 'Kata kerja dasar'),
+          ],
+          [
+            tile('2-1-13', 'قَرَأَ', 'qoro-a', 'Qof + Ro + Hamzah', 'al-lisan', 'Pangkal lidah, gusi, tenggorokan', 'Qof awal bertitik dua, Ro tebal, lalu Alif Hamzah tegas.', 'Jaga setiap huruf tepat 1 ketuk.', 'Kata kerja dasar'),
+            tile('2-1-14', 'ضَرَبَ', 'dhoroba', 'Dhod + Ro + Ba', 'al-lisan', 'Tepi lidah, gusi atas, bibir', 'Dhod tebal dari sisi lidah, Ro tebal, Ba ringan.', 'Perhatikan titik satu di atas Dhod.', 'Kata kerja dasar'),
+            tile('2-1-15', 'بَلَغَ', 'balagho', 'Ba + Lam + Ghoin', 'al-halq', 'Bibir, ujung lidah, tenggorokan atas', 'Lam di tengah menjulang ke atas menyambung ke Ghoin akhir.', 'Jangan menukar Lam tengah dengan Alif.', 'Bentuk tengah Lam'),
+          ],
+          [
+            tile('2-1-16', 'نَظَرَ', 'nazhoro', 'Nun + Zho + Ro', 'al-lisan', 'Ujung lidah tipis ke tebal', 'Nun tipis, Zho tebal di ujung gigi, Ro tebal.', 'Jangan menipiskan Zho menjadi Za.', 'Evaluasi Hal. 1 Jilid 2'),
+            tile('2-1-17', 'شَكَرَ', 'syakaro', 'Syin + Kaf + Ro', 'al-lisan', 'Tengah, pangkal, ujung lidah', 'Kaf di tengah memiliki garis miring khas sebelum Ro.', 'Baca lancar tanpa terputus: sya-ka-ro.', 'Evaluasi Hal. 1 Jilid 2'),
+            tile('2-1-18', 'كَسَبَ', 'kasaba', 'Kaf + Sin + Ba', 'al-lisan', 'Pangkal lidah, ujung lidah, bibir', 'Penutup Hal. 1: baca cepat, pendek, dan tegas.', 'Jangan menyeret huruf akhir.', 'Evaluasi Hal. 1 Jilid 2'),
+          ],
         ],
       },
       {
@@ -364,6 +504,26 @@ export const IQRO_LEVELS: IqroLevel[] = [
             tile('2-2-4', 'خَلَقَ', 'kholaqo', 'Kho + Lam + Qof', 'al-halq', 'Tenggorokan atas & lidah', 'Kho tebal, Lam tipis, lalu Qof tebal: kho-la-qo.', 'Jaga Lam tetap tipis di antara dua huruf tebal.', 'Kontras tebal-tipis'),
             tile('2-2-5', 'سَجَدَ', 'sajada', 'Sin + Jim + Dal', 'al-lisan', 'Lidah depan & tengah', 'Sin berdesis ringan, Jim mantap, Dal jelas.', 'Pastikan tiga ketukan seragam.', 'Latihan sambung'),
             tile('2-2-6', 'غَفَرَ', 'ghofaro', 'Ghoin + Fa + Ro', 'al-halq', 'Tenggorokan atas ke bibir', 'Gho tebal, Fa ringan, Ro tebal.', 'Perhatikan titik satu di atas Ghoin.', 'Latihan sambung'),
+          ],
+          [
+            tile('2-2-7', 'جَلَسَ', 'jalasa', 'Jim + Lam + Sin', 'al-lisan', 'Tengah lidah ke ujung lidah', 'Jim awal kehilangan ekor bawahnya, diikuti Lam tinggi dan Sin akhir.', 'Baca cepat 1-1-1: ja-la-sa.', 'Bentuk awal Jim'),
+            tile('2-2-8', 'حَمَدَ', 'hamada', 'Ha + Mim + Dal', 'al-halq', 'Tengah tenggorokan, bibir, ujung lidah', 'Ha pedas awal bersih, Mim bulat di tengah, Dal jelas.', 'Jangan membaca Ha pedas seperti Ha besar.', 'Bentuk tengah Mim'),
+            tile('2-2-9', 'دَخَلَ', 'dakhola', 'Dal + Kho + Lam', 'al-halq', 'Ujung lidah ke tenggorokan atas', 'Dal tidak menyambung ke kiri, lalu Kho tebal menyambung ke Lam.', 'Jaga ketebalan Kho saja, Dal dan Lam tetap tipis.', 'Huruf pemutus sambungan'),
+          ],
+          [
+            tile('2-2-10', 'خَرَجَ', 'khoroja', 'Kho + Ro + Jim', 'al-halq', 'Tenggorokan atas, gusi, tengah lidah', 'Kho dan Ro tebal, akhiri Jim utuh yang mantap.', 'Pastikan Jim tidak dibaca seperti Zai.', 'Bentuk akhir Jim'),
+            tile('2-2-11', 'عَمَلَ', '\'amala', '\'Ain + Mim + Lam', 'al-halq', 'Tengah tenggorokan ke bibir', '\'Ain awal terbuka di kanan, Mim di tengah, Lam di akhir.', 'Jernihkan bunyi \'Ain agar berbeda dari Alif.', 'Bentuk awal \'Ain'),
+            tile('2-2-12', 'جَمَعَ', 'jama\'a', 'Jim + Mim + \'Ain', 'al-halq', 'Tengah lidah, bibir, tenggorokan', 'Perhatikan bentuk \'Ain akhir (ـع) kembali memiliki ekor melengkung.', 'Jangan melewatkan bunyi \'Ain di akhir kata.', 'Bentuk akhir \'Ain'),
+          ],
+          [
+            tile('2-2-13', 'فَعَلَ', 'fa\'ala', 'Fa + \'Ain + Lam', 'al-halq', 'Bibir bawah ke tengah tenggorokan', 'Fa awal bertitik satu di atas, \'Ain tengah berbentuk segitiga tertutup.', 'Jangan tertukar bentuk Fa dengan \'Ain tengah.', 'Kontras Fa & \'Ain'),
+            tile('2-2-14', 'قَتَلَ', 'qotala', 'Qof + Ta + Lam', 'al-lisan', 'Pangkal lidah ke ujung lidah', 'Qof tebal di awal, lalu Ta dan Lam tipis.', 'Perhatikan dua titik Qof di awal kata.', 'Bentuk awal Qof'),
+            tile('2-2-15', 'سَأَلَ', 'sa-ala', 'Sin + Hamzah + Lam', 'al-lisan', 'Ujung lidah & pangkal tenggorokan', 'Putus tegas pada Alif Hamzah di tengah: sa - a - la.', 'Jangan meleburkan "sa-a" menjadi panjang.', 'Hamzah di tengah kata'),
+          ],
+          [
+            tile('2-2-16', 'نَفَعَ', 'nafa\'a', 'Nun + Fa + \'Ain', 'al-halq', 'Ujung lidah, bibir, tenggorokan', 'Nun tipis, Fa ringan di tengah, \'Ain bening di akhir.', 'Jaga tempo pendek seragam 1-1-1.', 'Evaluasi Hal. 2 Jilid 2'),
+            tile('2-2-17', 'حَضَرَ', 'hadhoro', 'Ha + Dhod + Ro', 'al-halq', 'Tengah tenggorokan ke lidah tebal', 'Ha bersih (tipis), lalu Dhod dan Ro tebal.', 'Jangan menebalkan huruf Ha di awal.', 'Evaluasi Hal. 2 Jilid 2'),
+            tile('2-2-18', 'شَهَدَ', 'syahada', 'Syin + Ha + Dal', 'al-halq', 'Tengah lidah, pangkal tenggorokan, ujung lidah', 'Perhatikan bentuk Ha besar di tengah (ـهـ) menyerupai simpul pita.', 'Bedakan Ha besar (ه) dengan Ha pedas (ح).', 'Bentuk tengah Ha'),
           ],
         ],
       },
@@ -383,6 +543,26 @@ export const IQRO_LEVELS: IqroLevel[] = [
             tile('2-3-5', 'صَامَ', 'shooma', 'Shod Mad + Mim', 'al-jauf', 'Desis tebal & rongga mulut', 'Shoo dibaca tebal panjang 2 harakat, ma pendek.', 'Jaga konsistensi tebal sepanjang bunyi mad.', 'Mad Tafkhim'),
             tile('2-3-6', 'جَاهَدَ', 'jaahada', 'Jim Mad + Ha + Dal', 'al-jauf', 'Tengah lidah & rongga mulut', 'Jaa (2 ketuk) — ha (1 ketuk) — da (1 ketuk).', 'Jangan memanjangkan "ha" di tengah.', 'Kombinasi panjang-pendek'),
           ],
+          [
+            tile('2-3-7', 'جَا', 'jaa', 'Jim Mad Alif', 'al-jauf', 'Tengah lidah ke rongga mulut', 'Alirkan bunyi "jaa" stabil 2 harakat.', 'Jangan menyentak akhir bunyi mad.', 'Mad Thabi\'i (2 harakat)'),
+            tile('2-3-8', 'مَا', 'maa', 'Mim Mad Alif', 'al-jauf', 'Bibir ke rongga mulut', 'Ucapkan "maa" bersih 2 ketukan tanpa dengung berlebih.', 'Pastikan tidak terlalu pendek.', 'Mad Thabi\'i (2 harakat)'),
+            tile('2-3-9', 'لَا', 'laa', 'Lam-Alif Mad', 'al-jauf', 'Ujung lidah ke rongga mulut', 'Kenali bentuk gabungan Lam + Alif (لَا), dibaca panjang 2 harakat.', 'Jangan bingung dengan bentuk silang Lam-Alif.', 'Bentuk khusus Lam-Alif'),
+          ],
+          [
+            tile('2-3-10', 'خَافَ', 'khoofa', 'Kho Mad + Fa', 'al-jauf', 'Tenggorokan atas & rongga mulut', 'Khoo dibaca tebal panjang 2 harakat, fa pendek 1 harakat.', 'Jangan menipiskan bunyi Kho saat dipanjangkan.', 'Mad Tafkhim'),
+            tile('2-3-11', 'نَامَ', 'naama', 'Nun Mad + Mim', 'al-jauf', 'Ujung lidah & rongga mulut', 'Naa panjang 2 ketuk, ma pendek 1 ketuk.', 'Jangan ikut memanjangkan "ma".', 'Panjang (2) + Pendek (1)'),
+            tile('2-3-12', 'طَابَ', 'thooba', 'Tho Mad + Ba', 'al-jauf', 'Lidah tebal & rongga mulut', 'Thoo tebal panjang 2 harakat, ba tipis 1 harakat.', 'Jangan memonyongkan bibir pada Tho.', 'Mad Tafkhim'),
+          ],
+          [
+            tile('2-3-13', 'ذَاقَ', 'dzaaqo', 'Dzal Mad + Qof', 'al-jauf', 'Ujung gigi & rongga mulut', 'Dzaa lembut panjang 2 ketuk, qo tebal 1 ketuk.', 'Jangan membaca Dzal seperti Za.', 'Panjang (2) + Pendek (1)'),
+            tile('2-3-14', 'غَابَ', 'ghooba', 'Ghoin Mad + Ba', 'al-jauf', 'Tenggorokan atas & rongga mulut', 'Ghoo tebal lembut 2 harakat, ba pendek 1 harakat.', 'Jaga kemurnian vokal panjang.', 'Mad Tafkhim'),
+            tile('2-3-15', 'سَارَ', 'saaro', 'Sin Mad + Ro', 'al-jauf', 'Ujung lidah & rongga mulut', 'Saa tipis panjang 2 harakat, ro tebal 1 harakat.', 'Jangan menebalkan Sin karena diikuti Ro.', 'Kontras tipis-tebal Mad'),
+          ],
+          [
+            tile('2-3-16', 'قَاتَلَ', 'qootala', 'Qof Mad + Ta + Lam', 'al-jauf', 'Pangkal lidah & rongga mulut', 'Qoo (2 ketuk) — ta (1) — la (1).', 'Jaga "ta-la" tetap pendek cepat.', 'Evaluasi Hal. 3 Jilid 2'),
+            tile('2-3-17', 'بَارَكَ', 'baaroka', 'Ba Mad + Ro + Kaf', 'al-jauf', 'Bibir, rongga mulut, lidah', 'Baa (2) — ro (1) — ka (1).', 'Bedakan panjang di awal dengan dua huruf pendek di akhir.', 'Evaluasi Hal. 3 Jilid 2'),
+            tile('2-3-18', 'هَاجَرَ', 'haajaro', 'Ha Mad + Jim + Ro', 'al-jauf', 'Pangkal tenggorokan & rongga mulut', 'Haa lega panjang 2 ketuk, ja-ro pendek 1-1.', 'Jangan memanjangkan suku kata akhir.', 'Evaluasi Hal. 3 Jilid 2'),
+          ],
         ],
       },
       {
@@ -400,6 +580,26 @@ export const IQRO_LEVELS: IqroLevel[] = [
             tile('2-4-4', 'كِتٰبَ', 'kitaaba', 'Mad di tengah kata', 'al-jauf', 'Rongga mulut', 'Ki pendek, taa panjang 2 harakat karena fathah berdiri, ba pendek.', 'Jaga keselarasan ritme.', 'Fathah berdiri tengah'),
             tile('2-4-5', 'هٰذَا', 'haadzaa', 'Dua Mad berturut-turut', 'al-jauf', 'Tenggorokan & rongga mulut', 'Haa (2 ketuk) dan dzaa (2 ketuk), keduanya dibaca panjang.', 'Jangan memendekkan suku kata pertama.', 'Ganda 2-2 harakat'),
             tile('2-4-6', 'وَمَا كَسَبَ', 'wamaa kasaba', 'Evaluasi Jilid 2', 'al-jauf', 'Rangkaian kalimat pendek', 'Wa (1) - maa (2) - ka (1) - sa (1) - ba (1).', 'Teliti mana huruf yang ada Alif Mad dan mana yang tidak.', 'Evaluasi Jilid 2'),
+          ],
+          [
+            tile('2-4-7', 'تَ تَا', 'ta - taa', 'Kontras Ta pendek & panjang', 'al-jauf', 'Ujung lidah & rongga mulut', 'Ta (1 ketuk) lalu Taa (2 ketuk) dengan perbedaan durasi tegas.', 'Jangan memanjangkan suku kata pertama.', 'Kontras 1 vs 2 harakat'),
+            tile('2-4-8', 'نَ نَا', 'na - naa', 'Kontras Nun pendek & panjang', 'al-jauf', 'Ujung lidah & rongga mulut', 'Na singkat (1), naa mengalir (2).', 'Pastikan suara bersih tidak sengau.', 'Kontras 1 vs 2 harakat'),
+            tile('2-4-9', 'كَتَبَا', 'katabaa', 'Mad di akhir kata', 'al-jauf', 'Rongga mulut', 'Ka (1) — ta (1) — baa (2 ketuk di akhir).', 'Jangan memanjangkan "ka" atau "ta".', 'Mad di akhir kata'),
+          ],
+          [
+            tile('2-4-10', 'جَعَلَا', 'ja\'alaa', 'Mad Lam-Alif di akhir', 'al-jauf', 'Tengah lidah & rongga mulut', 'Ja (1) — \'a (1) — laa (2).', 'Perhatikan bentuk Lam-Alif di akhir kata.', 'Mad di akhir kata'),
+            tile('2-4-11', 'ذٰلِكَ', 'dzaalika', 'Fathah berdiri di awal', 'al-jauf', 'Ujung gigi & rongga mulut', 'Dzaa (2 ketuk karena fathah berdiri) — li (1) — ka (1).', 'Sering terlewat pendek; teliti tanda garis tegak di atas Dzal.', 'Mad Fathah Berdiri'),
+            tile('2-4-12', 'سَلٰمَ', 'salaama', 'Fathah berdiri pada Lam', 'al-jauf', 'Ujung lidah & rongga mulut', 'Sa (1) — laa (2) — ma (1).', 'Pastikan "sa" dan "ma" tetap pendek.', 'Mad Fathah Berdiri'),
+          ],
+          [
+            tile('2-4-13', 'صِرٰطَ', 'shirootho', 'Fathah berdiri pada Ro', 'al-jauf', 'Lidah tebal & rongga mulut', 'Shi (1) — roo (2 tebal) — tho (1 tebal).', 'Jaga ketebalan Shod, Ro, dan Tho.', 'Mad Fathah Berdiri'),
+            tile('2-4-14', 'غَفَارَا', 'ghofaaroo', 'Dua Mad di tengah & akhir', 'al-jauf', 'Tenggorokan atas & rongga mulut', 'Gho (1) — faa (2) — roo (2).', 'Jangan memanjangkan huruf pertama.', 'Dua Mad dalam satu kata'),
+            tile('2-4-15', 'عِبَادَ', '\'ibaada', 'Mad di tengah kata', 'al-jauf', 'Tengah tenggorokan & rongga mulut', '\'I (1) — baa (2) — da (1).', 'Jaga kejelasan \'Ain Kasrah di awal.', 'Panjang di tengah'),
+          ],
+          [
+            tile('2-4-16', 'مَا خَلَقَ', 'maa kholaqo', 'Kalimat pendek Mad awal', 'al-jauf', 'Rongga mulut & tenggorokan', 'Maa (2) — kho (1) — la (1) — qo (1).', 'Jangan ikut memanjangkan "kho" atau "la".', 'Evaluasi Jilid 2'),
+            tile('2-4-17', 'فَخَافَ', 'fakhoofa', 'Fa + Kho Mad + Fa', 'al-jauf', 'Bibir & tenggorokan atas', 'Fa (1) — khoo (2 tebal) — fa (1).', 'Bedakan cepat pendek-panjang-pendek.', 'Evaluasi Jilid 2'),
+            tile('2-4-18', 'وَقَالَ لَكَ', 'waqoola laka', 'Evaluasi akhir Jilid 2', 'al-jauf', 'Rangkaian kalimat pendek', 'Wa (1) — qoo (2) — la (1) — la (1) — ka (1).', 'Siap lanjut Ujian Jilid 2!', 'Evaluasi Jilid 2'),
           ],
         ],
       },
@@ -507,6 +707,26 @@ export const IQRO_LEVELS: IqroLevel[] = [
             tile('3-1-5', 'شَهِدَ', 'syahida', 'Syin + Ha Kasrah + Dal', 'al-halq', 'Tengah lidah & pangkal tenggorokan', 'Sya menyebar lembut, hi dari pangkal tenggorokan, da jelas.', 'Jangan tertukar Ha besar dan Ha kecil.', 'Kata berharakat Kasrah'),
             tile('3-1-6', 'رَحِمَ', 'rohima', 'Ro + Ha Kasrah + Mim', 'al-halq', 'Ujung lidah & tengah tenggorokan', 'Ro tebal, hi bersih dari tengah tenggorokan, ma ringan.', 'Jangan dibaca "re-hi-ma".', 'Kata berharakat Kasrah'),
           ],
+          [
+            tile('3-1-7', 'تِ', 'ti', 'Ta Kasrah', 'al-lisan', 'Ujung lidah & rahang turun', 'Tarik rahang bawah ringan sehingga berbunyi "ti" jernih, bukan "te".', 'Jangan dipanjangkan menjadi "tii".', 'Kasrah (1 harakat)'),
+            tile('3-1-8', 'تَ تِ', 'ta - ti', 'Kontras Fathah & Kasrah', 'al-lisan', 'Ujung lidah', 'Buka mulut pada "ta", lalu turunkan rahang pada "ti".', 'Jaga tempo pendek 1-1 ketuk.', 'Fathah + Kasrah'),
+            tile('3-1-9', 'جَ جِ', 'ja - ji', 'Kontras Jim Fathah-Kasrah', 'al-lisan', 'Tengah lidah', 'Ucapkan "ja" lalu "ji" dengan makhraj tengah lidah yang mantap.', 'Jangan melunakkan Jim menjadi "za".', 'Fathah + Kasrah'),
+          ],
+          [
+            tile('3-1-10', 'حَمِدَ', 'hamida', 'Ha + Mim Kasrah + Dal', 'al-halq', 'Tengah tenggorokan, bibir, ujung lidah', 'Ha pedas bersih, mi jernih pendek, da tegas.', 'Jangan dibaca "ha-me-da".', 'Kata berharakat Kasrah'),
+            tile('3-1-11', 'عَمِلَ', '\'amila', '\'Ain + Mim Kasrah + Lam', 'al-halq', 'Tengah tenggorokan & bibir', '\'A bening, mi pendek, la ringan.', 'Jangan memanjangkan "mi".', 'Kata berharakat Kasrah'),
+            tile('3-1-12', 'فَهِمَ', 'fahima', 'Fa + Ha Kasrah + Mim', 'al-halq', 'Bibir bawah & pangkal tenggorokan', 'Fa ringan, hi dari pangkal tenggorokan, ma pendek.', 'Bedakan Ha besar (ه) dengan Ha pedas (ح).', 'Kata berharakat Kasrah'),
+          ],
+          [
+            tile('3-1-13', 'بَخِلَ', 'bakhila', 'Ba + Kho Kasrah + Lam', 'al-halq', 'Bibir & tenggorokan atas', 'Kho berharakat Kasrah ketebalannya lebih ringan dibanding Fathah.', 'Tetap jaga makhraj Kho agar tidak jadi Ha.', 'Kasrah pada huruf tebal'),
+            tile('3-1-14', 'قَدِمَ', 'qodima', 'Qof + Dal Kasrah + Mim', 'al-lisan', 'Pangkal lidah & ujung lidah', 'Qo tebal, di jernih pendek, ma ringan.', 'Jangan menyeret huruf akhir.', 'Kombinasi Fathah-Kasrah'),
+            tile('3-1-15', 'شَرِبَ', 'syariba', 'Syin + Ro Kasrah + Ba', 'al-lisan', 'Tengah & ujung lidah', 'Ingat: Ro berharakat Kasrah (رِ) dibaca tipis (tarqiq): sya-ri-ba.', 'Jangan menebalkan Ro yang berharakat Kasrah.', 'Ro Kasrah Tipis (Tarqiq)'),
+          ],
+          [
+            tile('3-1-16', 'إِبِلِ', 'ibili', 'Tiga Kasrah berturut-turut', 'al-halq', 'Tenggorokan, bibir, ujung lidah', 'Jaga ketiganya jernih "i - bi - li" tanpa miring ke "e".', 'Tetap 1 ketuk per huruf.', 'Evaluasi Kasrah Hal. 1'),
+            tile('3-1-17', 'لَعِبَ', 'la\'iba', 'Lam + \'Ain Kasrah + Ba', 'al-halq', 'Ujung lidah & tengah tenggorokan', 'La ringan, \'i bening dari tengah tenggorokan, ba mantap.', 'Jangan menyamakan \'Ain Kasrah dengan Alif Kasrah.', 'Evaluasi Kasrah Hal. 1'),
+            tile('3-1-18', 'ضَحِكَ', 'dhohika', 'Dhod + Ha Kasrah + Kaf', 'al-halq', 'Tepi lidah & tengah tenggorokan', 'Dho tebal, hi pedas tipis, ka ringan.', 'Jangan memanjangkan suku kata mana pun.', 'Evaluasi Kasrah Hal. 1'),
+          ],
         ],
       },
       {
@@ -525,6 +745,26 @@ export const IQRO_LEVELS: IqroLevel[] = [
             tile('3-2-5', 'بِهِۦ', 'bihii', 'Kasrah berdiri / Ha Dhomir', 'al-jauf', 'Pangkal tenggorokan & rongga mulut', 'Tanda kasrah berdiri di bawah huruf juga dibaca panjang 2 harakat.', 'Perhatikan tanda garis tegak di bawah huruf.', 'Kasrah berdiri (2 harakat)'),
             tile('3-2-6', 'فِي جِيدِهَا', 'fii jiidihaa', 'Latihan Mad Ya & Alif', 'al-jauf', 'Rongga mulut', 'Fii (2) - jii (2) - di (1) - haa (2).', 'Pastikan "di" tetap pendek 1 ketuk.', 'Kombinasi Mad'),
           ],
+          [
+            tile('3-2-7', 'بِي', 'bii', 'Ba Mad Ya', 'al-jauf', 'Bibir & rongga mulut', 'Alirkan bunyi "bii" murni 2 harakat tanpa miring ke "be".', 'Jangan memotong suara terlalu cepat.', 'Mad Ya (2 harakat)'),
+            tile('3-2-8', 'تِي', 'tii', 'Ta Mad Ya', 'al-jauf', 'Ujung lidah & rongga mulut', 'Tahan bunyi "tii" 2 ketukan lembut.', 'Jaga posisi rahang bawah turun.', 'Mad Ya (2 harakat)'),
+            tile('3-2-9', 'قِيلَ', 'qiila', 'Qof Mad Ya + Lam', 'al-jauf', 'Pangkal lidah & rongga mulut', 'Qii panjang 2 harakat, la pendek 1 harakat.', 'Jangan ikut memanjangkan "la".', 'Panjang (2) + Pendek (1)'),
+          ],
+          [
+            tile('3-2-10', 'عَلِيمُ', '\'aliimu', '\'Ain + Lam Mad Ya + Mim', 'al-jauf', 'Tenggorokan & rongga mulut', '\'A (1) — lii (2) — mu (1).', 'Jaga "\'a" dan "mu" tetap pendek 1 ketuk.', 'Mad Ya tengah'),
+            tile('3-2-11', 'حَكِيمِ', 'hakiimi', 'Ha + Kaf Mad Ya + Mim', 'al-jauf', 'Tengah tenggorokan & rongga mulut', 'Ha pedas bersih (1), kii (2), mi (1).', 'Jangan membaca Ha seperti Kho.', 'Mad Ya tengah'),
+            tile('3-2-12', 'بَصِيرِ', 'bashiiri', 'Ba + Shod Mad Ya + Ro', 'al-jauf', 'Lidah tebal & rongga mulut', 'Ba (1) — shii tebal (2) — ri tipis (1).', 'Ingat Ro Kasrah di akhir dibaca tipis.', 'Mad Ya + Ro Tarqiq'),
+          ],
+          [
+            tile('3-2-13', 'مَجِيدِ', 'majiidi', 'Mim + Jim Mad Ya + Dal', 'al-jauf', 'Tengah lidah & rongga mulut', 'Ma (1) — jii (2) — di (1).', 'Jaga ketegasan huruf Jim dan Dal.', 'Mad Ya tengah'),
+            tile('3-2-14', 'قَدِيرِ', 'qodiiri', 'Qof + Dal Mad Ya + Ro', 'al-jauf', 'Pangkal lidah & rongga mulut', 'Qo tebal (1), dii (2), ri tipis (1).', 'Jangan menebalkan "ri" di akhir.', 'Mad Ya tengah'),
+            tile('3-2-15', 'سَبِيلِ', 'sabiili', 'Sin + Ba Mad Ya + Lam', 'al-jauf', 'Ujung lidah & rongga mulut', 'Sa (1) — bii (2) — li (1).', 'Pastikan desis Sin tetap tipis ringan.', 'Mad Ya tengah'),
+          ],
+          [
+            tile('3-2-16', 'فِيهَا', 'fiihaa', 'Mad Ya diikuti Mad Alif', 'al-jauf', 'Rongga mulut', 'Fii (2 ketuk) — haa (2 ketuk) sama panjang.', 'Jangan memendekkan salah satunya.', 'Evaluasi Mad Hal. 2'),
+            tile('3-2-17', 'لَطِيفِ', 'lathiifi', 'Lam + Tho Mad Ya + Fa', 'al-jauf', 'Lidah tebal & rongga mulut', 'La tipis (1), thii tebal (2), fi ringan (1).', 'Jangan menebalkan Lam di awal.', 'Evaluasi Mad Hal. 2'),
+            tile('3-2-18', 'كَبِيرِ', 'kabiiri', 'Kaf + Ba Mad Ya + Ro', 'al-jauf', 'Pangkal lidah & rongga mulut', 'Ka (1) — bii (2) — ri tipis (1).', 'Jaga "bii" tepat 2 harakat.', 'Evaluasi Mad Hal. 2'),
+          ],
         ],
       },
       {
@@ -541,7 +781,27 @@ export const IQRO_LEVELS: IqroLevel[] = [
           [
             tile('3-3-4', 'يَقُولُ', 'yaquulu', 'Ya + Qof Mad Waw + Lam', 'al-jauf', 'Pangkal lidah & rongga mulut', 'Ya (1) - quu (2) - lu (1).', 'Jaga ketebalan Qof saat membulatkan bibir.', 'Mad Waw tengah'),
             tile('3-3-5', 'رَسُولُ', 'rosuulu', 'Ro + Sin Mad Waw + Lam', 'al-jauf', 'Lidah & rongga mulut', 'Ro (1) - suu (2) - lu (1).', 'Jangan memanjangkan huruf "lu".', 'Mad Waw tengah'),
-            tile('3-3-6', 'تُوبُوا', 'tuubuu', 'Dua Mad Waw berturut-turut', 'al-jauf', 'Rongga mulut', 'Alif setelah Waw Jama\' tidak dibaca (tanda bundar). Baca tuu (2) - buu (2).', 'Abaikan Alif fariqoh di ujung kata.', 'Evaluasi Jilid 3'),
+            tile('3-3-6', 'تُوبُوا', 'tuubuu', 'Dua Mad Waw berturut-turut', 'al-jauf', 'Rongga mulut', 'Alif setelah Waw Jama\' tidak dibaca (tanda bundar). Baca tuu (2) - buu (2).', 'Abaikan Alif fariqoh di ujung kata.', 'Mad Waw ganda'),
+          ],
+          [
+            tile('3-3-7', 'تُ', 'tu', 'Ta Dhammah', 'asy-syafatan', 'Ujung lidah & bibir bulat', 'Bulatkan kedua bibir penuh untuk bunyi "tu" murni.', 'Jangan terdengar seperti "to".', 'Dhammah (1 harakat)'),
+            tile('3-3-8', 'بُو', 'buu', 'Ba Mad Waw', 'al-jauf', 'Bibir bulat & rongga mulut', 'Tahan bunyi "buu" 2 harakat dengan bibir tetap membulat.', 'Jangan melepas bulatan bibir sebelum 2 harakat selesai.', 'Mad Waw (2 harakat)'),
+            tile('3-3-9', 'تُو', 'tuu', 'Ta Mad Waw', 'al-jauf', 'Ujung lidah, bibir bulat, rongga mulut', 'Alirkan bunyi "tuu" lembut 2 harakat.', 'Hindari menambahkan bunyi hamzah di akhir.', 'Mad Waw (2 harakat)'),
+          ],
+          [
+            tile('3-3-10', 'رُسُلُ', 'rusulu', 'Tiga Dhammah pendek', 'asy-syafatan', 'Bibir membulat berulang', 'Pertahankan bibir bulat pada ketiga huruf: ru - su - lu (1-1-1).', 'Jangan memanjangkan suku kata mana pun.', 'Dhammah pendek'),
+            tile('3-3-11', 'خُلِقَ', 'khuliqo', 'Dhammah + Kasrah + Fathah', 'al-halq', 'Tiga harakat berurutan', 'Latih perpindahan vokal lengkap: khu (bulat) — li (turun) — qo (terbuka).', 'Pastikan setiap vokal jernih dan 1 ketuk.', 'Kombinasi u - i - a'),
+            tile('3-3-12', 'كُتِبَ', 'kutiba', 'Kaf Dhammah + Ta Kasrah + Ba', 'al-lisan', 'Tiga harakat berurutan', 'Ku (1) — ti (1) — ba (1) dengan perpindahan bibir lincah.', 'Jangan mencampur bunyi "u" dan "i".', 'Kombinasi u - i - a'),
+          ],
+          [
+            tile('3-3-13', 'غَفُورُ', 'ghofuuru', 'Ghoin + Fa Mad Waw + Ro', 'al-jauf', 'Tenggorokan, bibir, rongga mulut', 'Gho (1) — fuu (2) — ru tebal (1).', 'Ro berharakat Dhammah dibaca tebal.', 'Mad Waw tengah'),
+            tile('3-3-14', 'شَكُورُ', 'syakuuru', 'Syin + Kaf Mad Waw + Ro', 'al-jauf', 'Tengah lidah & rongga mulut', 'Sya (1) — kuu (2) — ru (1).', 'Jangan memanjangkan huruf akhir.', 'Mad Waw tengah'),
+            tile('3-3-15', 'يَكُونُ', 'yakuunu', 'Ya + Kaf Mad Waw + Nun', 'al-jauf', 'Rongga mulut', 'Ya (1) — kuu (2) — nu (1).', 'Pastikan bibir tetap bulat pada "kuu" dan "nu".', 'Mad Waw tengah'),
+          ],
+          [
+            tile('3-3-16', 'قَالُوا', 'qooluu', 'Mad Alif + Mad Waw', 'al-jauf', 'Rongga mulut', 'Qoo tebal (2) — luu (2); abaikan Alif fariqoh di ujung.', 'Jangan memendekkan salah satu mad.', 'Evaluasi Jilid 3'),
+            tile('3-3-17', 'لَهُۥ', 'lahuu', 'Dhammah terbalik (Mad Shilah)', 'al-jauf', 'Pangkal tenggorokan & rongga mulut', 'Tanda Dhammah terbalik / Waw kecil di akhir dibaca panjang 2 harakat: la-huu.', 'Perhatikan tanda Waw kecil di bawah/samping Ha.', 'Dhammah terbalik (2 harakat)'),
+            tile('3-3-18', 'يَتُوبُ', 'yatuubu', 'Evaluasi akhir Jilid 3', 'al-jauf', 'Rongga mulut & bibir', 'Ya (1) — tuu (2) — bu (1). Siap lanjut Ujian Jilid 3!', 'Jaga ketepatan panjang 2 harakat di tengah.', 'Evaluasi Jilid 3'),
           ],
         ],
       },
@@ -647,7 +907,27 @@ export const IQRO_LEVELS: IqroLevel[] = [
           [
             tile('4-1-4', 'كِتَابًا', 'kitaaban', 'Mad Alif + Fathatain', 'al-jauf', 'Rongga mulut', 'Ki (1) - taa (2) - ban (1).', 'Pastikan "taa" 2 harakat dan "ban" jelas.', 'Kombinasi Mad & Tanwin'),
             tile('4-1-5', 'رَحِيمٌ', 'rohiimun', 'Mad Ya + Dhammatain', 'al-halq', 'Tengah tenggorokan & rongga mulut', 'Ro (1) - hii (2) - mun (1).', 'Ha pedas tetap bening.', 'Kombinasi Mad & Tanwin'),
-            tile('4-1-6', 'سَلَامٍ', 'salaamin', 'Mad Alif + Kasratain', 'al-jauf', 'Lidah & rongga mulut', 'Sa (1) - laa (2) - min (1).', 'Jangan menggeser makhraj Sin.', 'Evaluasi Tanwin'),
+            tile('4-1-6', 'سَلَامٍ', 'salaamin', 'Mad Alif + Kasratain', 'al-jauf', 'Lidah & rongga mulut', 'Sa (1) - laa (2) - min (1).', 'Jangan menggeser makhraj Sin.', 'Kombinasi Mad & Tanwin'),
+          ],
+          [
+            tile('4-1-7', 'عَمَلًا', '\'amalan', 'Fathatain di Lam-Alif', 'al-lisan', 'Tengah tenggorokan & ujung lidah', '\'A (1) — ma (1) — lan (1); Alif akhir hanya pendukung Fathatain.', 'Jangan dipanjangkan menjadi "\'amalaan".', 'Fathatain (an)'),
+            tile('4-1-8', 'بَلَدٍ', 'baladin', 'Kasratain pada Dal', 'al-lisan', 'Bibir & ujung lidah', 'Ba (1) — la (1) — din (1) dengan bunyi "in" bersih.', 'Jangan terdengar "den".', 'Kasratain (in)'),
+            tile('4-1-9', 'كُتُبٌ', 'kutubun', 'Dhammatain pada Ba', 'asy-syafatan', 'Bibir bulat ke ujung lidah', 'Ku (1) — tu (1) — bun (1) tegas tanpa menyeret.', 'Jaga bibir bulat di ketiga huruf.', 'Dhammatain (un)'),
+          ],
+          [
+            tile('4-1-10', 'حَسَنًا', 'hasanan', 'Ha + Sin + Nun Fathatain', 'al-halq', 'Tengah tenggorokan & ujung lidah', 'Ha bersih (1) — sa (1) — nan (1).', 'Pastikan akhiran "-nan" tidak didengungkan.', 'Fathatain (an)'),
+            tile('4-1-11', 'لَهَبٍ', 'lahabin', 'Lam + Ha + Ba Kasratain', 'al-halq', 'Pangkal tenggorokan & bibir', 'La (1) — ha lega (1) — bin (1).', 'Jaga ketajaman akhiran "bin".', 'Kasratain (in)'),
+            tile('4-1-12', 'صُحُفٌ', 'shuhufun', 'Shod + Ha + Fa Dhammatain', 'al-lisan', 'Lidah tebal, tenggorokan, bibir', 'Shu tebal (1) — hu pedas (1) — fun (1).', 'Jangan menebalkan Ha di tengah.', 'Dhammatain (un)'),
+          ],
+          [
+            tile('4-1-13', 'قَرِيبًا', 'qoriiban', 'Mad Ya + Fathatain', 'al-jauf', 'Pangkal lidah & rongga mulut', 'Qo tebal (1) — rii tipis (2) — ban (1).', 'Ingat Ro Kasrah dibaca tipis.', 'Mad + Fathatain'),
+            tile('4-1-14', 'عَظِيمٍ', '\'azhiimin', 'Mad Ya + Kasratain', 'al-halq', 'Tenggorokan & ujung gigi tebal', '\'A (1) — zhii tebal (2) — min (1).', 'Bedakan Zho (ظ) dengan Zai (ز).', 'Mad + Kasratain'),
+            tile('4-1-15', 'سَمِيعٌ', 'samii\'un', 'Mad Ya + Dhammatain', 'al-jauf', 'Ujung lidah & tengah tenggorokan', 'Sa (1) — mii (2) — \'un (1).', 'Jaga kejernihan \'Ain di akhir kata.', 'Mad + Dhammatain'),
+          ],
+          [
+            tile('4-1-16', 'رَسُولًا', 'rosuulan', 'Mad Waw + Fathatain', 'al-jauf', 'Lidah & rongga mulut', 'Ro (1) — suu (2) — lan (1).', 'Jaga panjang 2 harakat hanya pada "suu".', 'Evaluasi Tanwin'),
+            tile('4-1-17', 'نُورٍ', 'nuurin', 'Mad Waw + Kasratain', 'al-jauf', 'Rongga mulut & ujung lidah', 'Nuu (2) — rin tipis (1).', 'Ro Kasratain dibaca tipis.', 'Evaluasi Tanwin'),
+            tile('4-1-18', 'حَكِيمٌ', 'hakiimun', 'Mad Ya + Dhammatain', 'al-halq', 'Tengah tenggorokan & rongga mulut', 'Ha pedas (1) — kii (2) — mun (1).', 'Penutup Hal. 1: baca mantap dan jernih.', 'Evaluasi Tanwin'),
           ],
         ],
       },
@@ -665,7 +945,27 @@ export const IQRO_LEVELS: IqroLevel[] = [
           [
             tile('4-2-4', 'أَنْعَمْتَ', 'an-\'amta', 'Sukun Non-Qalqalah (Tawassuth)', 'al-lisan', 'Ujung lidah & bibir (tanpa pantulan)', 'Nun Sukun dan Mim Sukun TIDAK boleh dipantulkan! Tahan aliran suara secara alami.', 'Kesalahan umum: memantulkan menjadi "ane-\'ame-ta".', 'Sukun Izhar (Tanpa pantul)'),
             tile('4-2-5', 'يَسْتَمِعُ', 'yastami\'u', 'Sin Sukun (Hams & Rakhawah)', 'al-lisan', 'Aliran desis lembut', 'Alirkan desis Sin Sukun dengan halus tanpa pantulan.', 'Jangan menyentak Sin Sukun.', 'Sukun Rakhawah'),
-            tile('4-2-6', 'خَوْفٌ  /  بَيْتٌ', 'khoufun / baitun', 'Huruf Lin (Waw/Ya Sukun setelah Fathah)', 'asy-syafatan', 'Lunak & mengalir', 'Fathah bertemu Waw Sukun dibaca lembut "au/ou", bertemu Ya Sukun dibaca "ai".', 'Jangan dibaca kaku atau terputus.', 'Huruf Lin'),
+            tile('4-2-6', 'خَوْفٌ', 'khoufun', 'Huruf Lin (Waw Sukun)', 'asy-syafatan', 'Lunak & mengalir di bibir', 'Fathah bertemu Waw Sukun dibaca lembut "khou-fun" tanpa patah.', 'Jangan dibaca kaku "khaw-fun".', 'Huruf Lin (وْ)'),
+          ],
+          [
+            tile('4-2-7', 'بَيْتٌ', 'baitun', 'Huruf Lin (Ya Sukun)', 'al-lisan', 'Tengah lidah lunak', 'Fathah bertemu Ya Sukun dibaca lunak "bai-tun" mengalir.', 'Jangan disentak atau dipantulkan.', 'Huruf Lin (يْ)'),
+            tile('4-2-8', 'يُبْصِرُ', 'yub-shiru', 'Qalqalah Ba Sukun', 'asy-syafatan', 'Kedua bibir memantul ringan', 'Rapatkan bibir pada Ba Sukun lalu pantulkan halus: yub-shiru.', 'Jangan menambah vokal penuh "yubashiru".', 'Qalqalah Sughra (بْ)'),
+            tile('4-2-9', 'يَطْمَعُ', 'yath-ma\'u', 'Qalqalah Tho Sukun', 'al-lisan', 'Ujung lidah tebal memantul', 'Pantulkan Tho Sukun dengan tebal mantap: yath-ma\'u.', 'Jangan menipiskan Tho seperti Ta.', 'Qalqalah Sughra (طْ)'),
+          ],
+          [
+            tile('4-2-10', 'يَقْرَأُ', 'yaq-ro-u', 'Qalqalah Qof Sukun', 'al-lisan', 'Pangkal lidah memantul tebal', 'Pantulkan Qof Sukun ringan lalu lanjut Ro tebal dan Hamzah.', 'Jaga jarak ketukan tetap mengalir.', 'Qalqalah Sughra (قْ)'),
+            tile('4-2-11', 'أَجْرٌ', 'aj-run', 'Qalqalah Jim Sukun', 'al-lisan', 'Tengah lidah memantul', 'Pantulkan singkat Jim Sukun tanpa embusan angin berlebih: aj-run.', 'Jangan melemahkan Jim menjadi desis.', 'Qalqalah Sughra (جْ)'),
+            tile('4-2-12', 'عَبْدٌ', '\'ab-dun', 'Qalqalah Ba Sukun', 'asy-syafatan', 'Bibir memantul ringan', '\'Ain bening diikuti pantulan ringan Ba Sukun: \'ab-dun.', 'Jangan memantulkan terlalu keras.', 'Qalqalah Sughra (بْ)'),
+          ],
+          [
+            tile('4-2-13', 'يَعْلَمُ', 'ya\'-lamu', '\'Ain Sukun (Tanpa Pantul)', 'al-halq', 'Tengah tenggorokan mengalir', '\'Ain Sukun bukan Qalqalah; alirkan bersih di tengah tenggorokan tanpa memantul.', 'Hindari memantulkan menjadi "ya\'e-lamu".', 'Sukun Non-Qalqalah'),
+            tile('4-2-14', 'يَغْفِرُ', 'yagh-firu', 'Ghoin Sukun (Rakhawah)', 'al-halq', 'Ujung tenggorokan mengalir', 'Alirkan suara Ghoin Sukun dengan halus, tidak boleh memantul.', 'Jangan dibaca seperti Qalqalah.', 'Sukun Non-Qalqalah'),
+            tile('4-2-15', 'مِنْهُمْ', 'minhum', 'Nun & Mim Sukun Jelas', 'al-lisan', 'Ujung lidah & bibir jelas', 'Kedua sukun dibaca jelas tanpa dengung panjang dan tanpa pantulan.', 'Tahan rapat bibir sejenak di akhir tanpa memantul.', 'Izhar Halqi & Syafawi'),
+          ],
+          [
+            tile('4-2-16', 'يَوْمٌ', 'yaumun', 'Huruf Lin (Waw Sukun)', 'asy-syafatan', 'Lunak mengalir ke bibir', 'Baca lunak "yau-mun" dengan bulatan bibir halus.', 'Jangan menyentak Waw Sukun.', 'Huruf Lin (وْ)'),
+            tile('4-2-17', 'خَيْرٌ', 'khoirun', 'Huruf Lin (Ya Sukun)', 'al-halq', 'Tebal ke tengah lidah lunak', 'Kho tebal lalu Ya Sukun lunak: khoi-run.', 'Jaga Ro Dhammatain tetap jelas.', 'Huruf Lin (يْ)'),
+            tile('4-2-18', 'يَدْعُو', 'yad-\'uu', 'Evaluasi akhir Jilid 4', 'al-lisan', 'Qalqalah Dal + Mad Waw', 'Pantulkan ringan Dal Sukun, lalu \'Ain Mad Waw 2 harakat. Siap Ujian Jilid 4!', 'Jangan memendekkan "\'uu" di akhir.', 'Evaluasi Jilid 4'),
           ],
         ],
       },
@@ -774,6 +1074,26 @@ export const IQRO_LEVELS: IqroLevel[] = [
             tile('5-1-5', 'ثُمَّ', 'tsumma', 'Ghunnah Musyaddadah (Mim Tasydid)', 'al-khaisyum', 'Bibir rapat + dengung hidung', 'Rapatkan bibir pada Mim Tasydid dan alirkan dengung ke hidung 2 harakat.', 'Pastikan Tsa tetap lembut di ujung gigi.', 'Wajibul Ghunnah (2 harakat)'),
             tile('5-1-6', 'رَبَّنَا', 'robbanaa', 'Tasydid Non-Ghunnah', 'asy-syafatan', 'Tekanan ganda kedua bibir', 'Tekan mantap pada huruf Ba bertasydid tanpa dengung hidung: rob-ba-naa.', 'Hanya Nun & Mim tasydid yang didengungkan.', 'Tasydid biasa'),
           ],
+          [
+            tile('5-1-7', 'الْقَمَرُ', 'al-qomaru', 'Alif Lam Qamariyah', 'al-lisan', 'Lam Sukun jelas', 'Baca Lam Sukun tegas tanpa pantulan: al-qomaru.', 'Jangan meleburkan Lam ke Qof.', 'Idzhar Qamariyah'),
+            tile('5-1-8', 'النَّاسُ', 'an-naasu', 'Alif Lam Syamsiyah + Ghunnah', 'al-khaisyum', 'Lam lebur + dengung Nun tasydid', 'Leburkan Lam ke Nun bertasydid, tahan dengung 2 harakat: an-naasu.', 'Jangan membaca "al-naasu".', 'Syamsiyah + Ghunnah'),
+            tile('5-1-9', 'الْكِتَابُ', 'al-kitaabu', 'Alif Lam Qamariyah + Mad', 'al-lisan', 'Lam Sukun jelas & rongga mulut', 'Al-ki (1-1) — taa (2) — bu (1).', 'Pastikan Lam Sukun jelas tanpa memantul.', 'Idzhar Qamariyah'),
+          ],
+          [
+            tile('5-1-10', 'الصَّلَاةُ', 'ash-sholaatu', 'Alif Lam Syamsiyah Shod', 'al-lisan', 'Lam lebur ke Shod tebal', 'Langsung tekan Shod bertasydid tebal: ash-sholaatu.', 'Jangan membaca "al-sholaatu".', 'Idgham Syamsiyah'),
+            tile('5-1-11', 'الْأَرْضُ', 'al-ardhu', 'Alif Lam Qamariyah', 'al-lisan', 'Lam Sukun jelas ke Hamzah', 'Baca jelas: al-ardhu dengan Ro Sukun tebal dan Dhod tebal.', 'Jangan memantulkan Lam Sukun.', 'Idzhar Qamariyah'),
+            tile('5-1-12', 'التَّوَّابُ', 'at-tawwaabu', 'Syamsiyah + Tasydid Waw', 'al-lisan', 'Dua tasydid berurutan', 'Tekan Ta bertasydid lalu tekan Waw bertasydid panjang 2 harakat.', 'Jaga tempo mantap tanpa tergesa.', 'Syamsiyah + Tasydid'),
+          ],
+          [
+            tile('5-1-13', 'أُمَّةٌ', 'ummatun', 'Ghunnah Mim Tasydid', 'al-khaisyum', 'Bibir rapat + dengung 2 harakat', 'Tahan dengung Mim Tasydid 2 harakat di rongga hidung: um-matun.', 'Jangan melewati dengung Mim Tasydid.', 'Wajibul Ghunnah'),
+            tile('5-1-14', 'جَنَّةٍ', 'jannatin', 'Ghunnah Nun Tasydid', 'al-khaisyum', 'Ujung lidah + dengung 2 harakat', 'Tahan dengung Nun Tasydid 2 harakat: jan-natin.', 'Pastikan akhiran Kasratain jernih.', 'Wajibul Ghunnah'),
+            tile('5-1-15', 'حَقًّا', 'haqqon', 'Tasydid Qof (Tanpa Dengung)', 'al-lisan', 'Pangkal lidah ditekan ganda', 'Tekan kuat Qof bertasydid tebal tanpa dengung hidung: haq-qon.', 'Jangan membaca Qof tipis seperti Kaf.', 'Tasydid huruf tebal'),
+          ],
+          [
+            tile('5-1-16', 'الْغَفُورُ', 'al-ghofuuru', 'Qamariyah + Mad Waw', 'al-lisan', 'Lam jelas & rongga mulut', 'Al (jelas) — gho (1) — fuu (2) — ru (1).', 'Jaga ketebalan Ghoin dan Ro.', 'Evaluasi Hal. 1 Jilid 5'),
+            tile('5-1-17', 'السَّمِيعُ', 'as-samii\'u', 'Syamsiyah Sin + Mad Ya', 'al-lisan', 'Lam lebur ke Sin tasydid', 'Langsung masuk ke Sin bertasydid: as-samii\'u.', 'Jangan membaca "al-samii\'u".', 'Evaluasi Hal. 1 Jilid 5'),
+            tile('5-1-18', 'اللَّهُ', 'alloohu', 'Lafzul Jalalah Tafkhim', 'al-lisan', 'Lam tasydid tebal', 'Lam pada Lafzul Jalalah dibaca tebal dan mantap: alloohu.', 'Jangan menipiskan Lam menjadi "allahu" datar.', 'Lafzul Jalalah'),
+          ],
         ],
       },
       {
@@ -790,7 +1110,11 @@ export const IQRO_LEVELS: IqroLevel[] = [
           [
             tile('5-2-4', 'رَحْمَةً', 'rohmah (Waqaf Ta Marbuthah)', 'Waqaf Ta Marbuthah', 'al-halq', 'Berubah menjadi Ha Sukun', 'Ta Marbuthah (ة) ketika berhenti dibaca menjadi Ha Sukun lembut ("rohmah").', 'Jangan dibaca "rohmat" saat berhenti.', 'Kaidah Waqaf ة → هْ'),
             tile('5-2-5', 'عَلِيمًا', '\'aliimaa (Mad Iwadh)', 'Waqaf Fathatain (Mad Iwadh)', 'al-jauf', 'Rongga mulut', 'Fathatain di akhir kalimat saat berhenti diubah menjadi Fathah panjang 2 harakat ("\'aliimaa").', 'Jangan dibaca "\'aliiman" jika berhenti.', 'Mad Iwadh (2 harakat)'),
-            tile('5-2-6', 'إِيَّاكَ نَعْبُدُ', 'iyyaaka na\'budu', 'Evaluasi Jilid 5', 'al-lisan', 'Tasydid Ya & \'Ain Sukun', 'Tekan jelas Ya bertasydid, panjangkan "yaa" 2 harakat, jernihkan \'Ain Sukun.', 'Jangan memantulkan \'Ain Sukun.', 'Evaluasi Jilid 5'),
+            tile('5-2-6', 'إِيَّاكَ نَعْبُدُ', 'iyyaaka na\'budu', 'Evaluasi Tasydid & \'Ain Sukun', 'al-lisan', 'Tasydid Ya & \'Ain Sukun', 'Tekan jelas Ya bertasydid, panjangkan "yaa" 2 harakat, jernihkan \'Ain Sukun.', 'Jangan memantulkan \'Ain Sukun.', 'Evaluasi Jilid 5'),
+          ],
+          [
+            tile('5-2-7', 'وَإِيَّاكَ نَسْتَعِينُ', 'wa-iyyaaka nasta\'iin (Waqaf)', 'Mad Aridh Lissukun + Sin Sukun', 'al-jauf', 'Rongga mulut & desis halus', 'Tekan Ya tasydid, alirkan Sin Sukun tanpa pantul, dan panjangkan "\'iiin" 4 harakat saat Waqaf.', 'Jangan memantulkan Sin Sukun.', 'Evaluasi Jilid 5'),
+            tile('5-2-8', 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ', 'ihdinash-shiroothol-mustaqiim', 'Syamsiyah + Qamariyah + Mad Aridh', 'al-jauf', 'Rangkaian kaidah lengkap Jilid 5', 'Gabungkan Syamsiyah (nash-shi), Qamariyah (thol-mus), dan Waqaf Mad Aridh di akhir. Siap Ujian Jilid 5!', 'Jaga Shod, Ro, Tho tetap tebal dan Sin tetap tipis.', 'Evaluasi Akhir Jilid 5'),
           ],
         ],
       },
@@ -899,6 +1223,10 @@ export const IQRO_LEVELS: IqroLevel[] = [
             tile('6-1-5', 'مِنْ شَرِّ', 'min-syarri', 'Ikhfa Haqiqi (Samar Tipis)', 'al-khaisyum', 'Samar tengah lidah + dengung', 'Samarkan Nun Sukun menuju Syin dengan dengung tipis 2 harakat.', 'Jangan membaca Nun dengan jelas ("min" terputus).', 'Ikhfa Haqiqi Tarqiq'),
             tile('6-1-6', 'تَرْمِيهِمْ بِحِجَارَةٍ', 'tarmiihim-bihijaarotin', 'Ikhfa Syafawi (مْ + ب)', 'al-khaisyum', 'Bibir lembut + dengung 2 harakat', 'Mim Sukun bertemu Ba dibaca samar mendengung 2 harakat di bibir dan hidung.', 'Jaga panjang "mii" dan "jaa" tetap 2 harakat.', 'Hukum Mim Sukun'),
           ],
+          [
+            tile('6-1-7', 'لَهُمْ مَغْفِرَةٌ', 'lahum-maghfirotun', 'Idgham Mimi (مْ + م)', 'al-khaisyum', 'Bibir rapat + dengung 2 harakat', 'Mim Sukun bertemu Mim dilebur menjadi satu dengan dengung 2 harakat: lahum-maghfirotun.', 'Jangan membaca terputus tanpa dengung.', 'Idgham Mitslain / Mimi'),
+            tile('6-1-8', 'عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ', '\'alaihim ghoiril-maghdhuubi', 'Izhar Syafawi + Huruf Lin', 'al-lisan', 'Mim Sukun jelas tanpa dengung', 'Mim Sukun bertemu Ghoin dibaca jelas tanpa dengung (Izhar Syafawi), lalu Ghoin dan Dhod tebal.', 'Jangan menahan dengung pada "him".', 'Izhar Syafawi (مْ + غ)'),
+          ],
         ],
       },
       {
@@ -908,7 +1236,12 @@ export const IQRO_LEVELS: IqroLevel[] = [
         instruction: 'Latih huruf pembuka surah (Muqaththa\'ah) dan bacaan lengkap Surah Al-Ikhlas dengan tajwid yang tertib.',
         rows: [
           [
-            tile('6-2-1', 'الٓمٓ', 'alif laaaammmiiiim', 'Huruf Muqaththa\'ah (Fawatihus Suwar)', 'al-jauf', 'Alif (tanpa mad), Lam (6), dengung (2), Mim (6)', 'Baca nama hurufnya: Alif, Laaam (6 harakat) lebur dengung ke Mim (2 harakat), Miiim (6 harakat).', 'Jangan dibaca "alama".', 'Mad Lazim Harfi (6 harakat)'),
+            tile('6-2-1', 'الٓمٓ', 'alif laaaammmiiiim', 'Huruf Muqaththa\'ah (Alif Lam Mim)', 'al-jauf', 'Alif (tanpa mad), Lam (6), dengung (2), Mim (6)', 'Baca nama hurufnya: Alif, Laaam (6 harakat) lebur dengung ke Mim (2 harakat), Miiim (6 harakat).', 'Jangan dibaca "alama".', 'Mad Lazim Harfi (6 harakat)'),
+            tile('6-2-6', 'يٰسٓ', 'yaa siiiin', 'Huruf Muqaththa\'ah (Ya Sin)', 'al-jauf', 'Ya (2 harakat), Sin (6 harakat)', 'Yaa dibaca 2 harakat (Mad Thabi\'i Harfi), diikuti Siiin panjang 6 harakat (Mad Lazim Harfi).', 'Jangan memanjangkan "Yaa" sampai 6 harakat.', 'Mad Harfi (2 + 6 harakat)'),
+            tile('6-2-7', 'حٰمٓ', 'haa miiiim', 'Huruf Muqaththa\'ah (Ha Mim)', 'al-jauf', 'Ha (2 harakat), Mim (6 harakat)', 'Haa pedas dibaca 2 harakat, lalu Miiim ditahan 6 harakat di rongga mulut.', 'Jaga kemurnian makhraj Ha pedas.', 'Mad Harfi (2 + 6 harakat)'),
+          ],
+          [
+            tile('6-2-8', 'بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ', 'bismillaahir-rohmaanir-rohiim', 'Basmalah (Tarqiq Lafzul Jalalah)', 'al-lisan', 'Lam Jalalah tipis + Syamsiyah + Mad Aridh', 'Lam pada "Llaahi" dibaca tipis (tarqiq) karena didahului Kasrah pada Mim. Akhiri dengan Mad Aridh.', 'Jangan menebalkan "bismilloohi".', 'Basmalah & Tarqiq'),
             tile('6-2-2', 'قُلْ هُوَ اللَّهُ أَحَدٌ', 'qul huwalloohu ahad', 'Surah Al-Ikhlas Ayat 1', 'al-lisan', 'Lafzul Jalalah tebal & Qalqalah Kubra', 'Lam pada "Alloohu" dibaca tebal karena didahului Fathah. Saat Waqaf di "ahad", pantulkan Dal Sukun (Qalqalah Kubra).', 'Jangan memantulkan Lam Sukun pada "Qul".', 'Evaluasi Al-Qur\'an'),
             tile('6-2-3', 'اللَّهُ الصَّمَدُ', 'alloohush-shomad', 'Surah Al-Ikhlas Ayat 2', 'al-lisan', 'Syamsiyah Shod + Qalqalah Kubra', 'Sambungkan ke Shod bertasydid tebal, akhiri dengan pantulan Dal saat Waqaf.', 'Jaga ketebalan Shod (sho) dan ketipisan Mim-Dal.', 'Evaluasi Al-Qur\'an'),
           ],

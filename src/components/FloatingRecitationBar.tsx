@@ -189,18 +189,27 @@ export function FloatingRecitationBar({
           {errorMessage && (
             <div
               role="alert"
-              className="rounded-xl bg-[#FEF2F2] border border-[#FECACA] px-3 py-2 text-xs text-[#B91C1C] space-y-1.5"
+              className="rounded-xl bg-[#FEF2F2] border border-[#FECACA] px-3 py-2 text-xs text-[#B91C1C] space-y-2"
             >
               <p className="font-semibold leading-snug">{errorMessage}</p>
-              {engine === 'browser' && (
+              <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => onSwitchEngine('whisper')}
-                  className="text-xs font-extrabold text-[#0D6E52] hover:underline cursor-pointer"
+                  onClick={onToggleListening}
+                  className="text-xs font-extrabold text-[#B91C1C] hover:underline cursor-pointer"
                 >
-                  Coba Mode Tarteel AI Offline →
+                  Coba Lagi
                 </button>
-              )}
+                {engine === 'browser' && (
+                  <button
+                    type="button"
+                    onClick={() => onSwitchEngine('whisper')}
+                    className="text-xs font-extrabold text-[#0D6E52] hover:underline cursor-pointer"
+                  >
+                    Coba Mode Tarteel AI Offline →
+                  </button>
+                )}
+              </div>
             </div>
           )}
 
@@ -314,7 +323,7 @@ export function FloatingRecitationBar({
         </div>
       )}
 
-      {/* Tarteel-Style Floating Mic FAB (Bottom-Right Thumb Zone) */}
+      {/* Tarteel-Style Icon-Only Floating Mic FAB (Bottom-Right Thumb Zone) */}
       <button
         type="button"
         onClick={onToggleListening}
@@ -323,23 +332,18 @@ export function FloatingRecitationBar({
             ? 'Hentikan simak bacaan karaoke'
             : 'Mulai simak bacaan karaoke dengan mikrofon'
         }
+        title={isSessionActive ? 'Hentikan mikrofon' : 'Simak bacaan'}
         aria-pressed={isSessionActive}
-        className={`pointer-events-auto relative h-14 px-4 rounded-full shadow-lg flex items-center justify-center gap-2 font-bold text-sm transition-transform active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E52] ${
+        className={`pointer-events-auto relative w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-transform active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E52] ${
           isSessionActive
             ? 'bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-[#DC2626]/30'
             : 'bg-[#0D6E52] hover:bg-[#0A5942] text-white shadow-[#0D6E52]/30'
         }`}
       >
         {isSessionActive ? (
-          <>
-            <MicOff className="w-5 h-5 shrink-0" aria-hidden="true" />
-            <span className="whitespace-nowrap">Berhenti</span>
-          </>
+          <MicOff className="w-6 h-6 shrink-0" aria-hidden="true" />
         ) : (
-          <>
-            <Mic className="w-5 h-5 shrink-0" aria-hidden="true" />
-            <span className="whitespace-nowrap">Simak Bacaan</span>
-          </>
+          <Mic className="w-6 h-6 shrink-0" aria-hidden="true" />
         )}
       </button>
     </div>

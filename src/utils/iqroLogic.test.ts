@@ -243,10 +243,10 @@ test('shufflePageRows preserves all tiles, chunks into 3 columns, and changes or
   const originalOrder = originalFlat.map((t) => t.id).join('|');
 
   const shuffledRows = shufflePageRows(page1Rows, 3);
-  assert.equal(shuffledRows.length, 3);
+  assert.equal(shuffledRows.length, page1Rows.length);
   assert.deepEqual(
     shuffledRows.map((r) => r.length),
-    [3, 3, 3]
+    page1Rows.map((r) => r.length)
   );
 
   const shuffledFlat = shuffledRows.flat();
@@ -293,12 +293,27 @@ test('every Jilid 1-6 tile, exam question, and onboarding demo maps to an existi
   }
 });
 
-test('shouldUseFullWidthRows keeps Jilid 1 as 3-col grid and switches Jilid 5-6 long phrases to 1xN full-width cards', async () => {
+test('shouldUseFullWidthRows keeps Jilid 1-4 & 5 Hal. 1 as 3-col grids and switches Jilid 5 Hal. 2 + Jilid 6 to full-width Mushaf lines with 6-8 rows per page', async () => {
   const { shouldUseFullWidthRows } = await import('./iqroLogic');
-  assert.equal(shouldUseFullWidthRows(IQRO_LEVELS[0].pages[0].rows), false);
-  assert.equal(shouldUseFullWidthRows(IQRO_LEVELS[4].pages[1].rows), true);
-  assert.equal(shouldUseFullWidthRows(IQRO_LEVELS[5].pages[0].rows), true);
-  assert.equal(shouldUseFullWidthRows(IQRO_LEVELS[5].pages[1].rows), true);
+
+  for (const lvl of IQRO_LEVELS) {
+    for (const page of lvl.pages) {
+      const isFullWidth = shouldUseFullWidthRows(page.rows);
+      const expectedFullWidth =
+        (lvl.level === 5 && page.pageNumber === 2) || lvl.level === 6;
+      assert.equal(
+        isFullWidth,
+        expectedFullWidth,
+        `Unexpected layout mode for Jilid ${lvl.level} Hal. ${page.pageNumber}`
+      );
+
+      const renderedRowCount = isFullWidth ? page.rows.flat().length : page.rows.length;
+      assert.ok(
+        renderedRowCount >= 6 && renderedRowCount <= 8,
+        `Jilid ${lvl.level} Hal. ${page.pageNumber} has ${renderedRowCount} printed rows (expected 6-8)`
+      );
+    }
+  }
 });
 
 

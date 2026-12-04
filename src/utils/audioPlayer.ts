@@ -2,8 +2,8 @@ import { getStaticAudioAssetUrl } from '../data/audioAssets';
 
 export type AudioPlaybackStatus = 'idle' | 'loading' | 'playing' | 'fallback' | 'error';
 
-// v3 forces fresh browser cache hydration for the masculine ar-SA-HamedNeural voice set
-const AUDIO_CACHE_NAME = 'tahsin-audio-assets-v3';
+// v4 forces fresh browser cache hydration for the Gemini TTS (Charon) Quranic teacher voice set
+const AUDIO_CACHE_NAME = 'tahsin-audio-assets-v4';
 const clientAudioCache = new Map<string, string>();
 const inFlightRequests = new Map<string, Promise<string | null>>();
 const assetVersionMap = new Map<string, number>();

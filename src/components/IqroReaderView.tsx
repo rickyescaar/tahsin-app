@@ -6,7 +6,6 @@ import {
   ArrowRight,
   ArrowUp,
   Bookmark,
-  BookOpen,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -15,7 +14,6 @@ import {
   ChevronUp,
   Eye,
   EyeOff,
-  LayoutGrid,
   RotateCcw,
   Shuffle,
   Trophy,
@@ -56,11 +54,8 @@ interface IqroReaderViewProps {
   onDismissCoachmark?: () => void;
 }
 
-type ReadingLayoutMode = 'printed' | 'cards';
-
 const MAKHRAJ_DIAGRAM_SRC = '/src/assets/images/makhraj_vocal_diagram_1796270370456.jpg';
 const SHOW_LATIN_STORAGE_KEY = 'tahsin_show_latin_v1';
-const READING_LAYOUT_STORAGE_KEY = 'tahsin_reading_layout_v1';
 
 function loadShowLatinPreference(): boolean {
   try {
@@ -68,16 +63,6 @@ function loadShowLatinPreference(): boolean {
   } catch {
     return false;
   }
-}
-
-function loadReadingLayoutPreference(): ReadingLayoutMode {
-  try {
-    const saved = localStorage.getItem(READING_LAYOUT_STORAGE_KEY);
-    if (saved === 'cards' || saved === 'printed') return saved;
-  } catch {
-    // Ignore storage read errors
-  }
-  return 'printed';
 }
 
 export function IqroReaderView({
@@ -99,9 +84,6 @@ export function IqroReaderView({
   const [selectedTile, setSelectedTile] = useState<IqroTile>(levelData.pages[0].rows[0][0]);
   const [tappedTileIds, setTappedTileIds] = useState<string[]>([]);
   const [showLatin, setShowLatin] = useState<boolean>(() => loadShowLatinPreference());
-  const [layoutMode, setLayoutMode] = useState<ReadingLayoutMode>(() =>
-    loadReadingLayoutPreference()
-  );
   const [shuffledRows, setShuffledRows] = useState<IqroTile[][] | null>(null);
   const [slowMode, setSlowMode] = useState(false);
   const [audioStatus, setAudioStatus] = useState<AudioPlaybackStatus>('idle');
@@ -170,17 +152,6 @@ export function IqroReaderView({
   const missionStatus = getLevelMissionStatus(levelData, profile);
   const prevRec = getPreviousLevelRecommendation(levelData.level, IQRO_LEVELS, profile);
   const showAdvisory = prevRec.shouldRecommend && dismissedAdvisoryLevel !== levelData.level;
-
-  const handleChangeLayoutMode = (nextMode: ReadingLayoutMode) => {
-    if (nextMode === layoutMode) return;
-    playGameSfx('tap');
-    setLayoutMode(nextMode);
-    try {
-      localStorage.setItem(READING_LAYOUT_STORAGE_KEY, nextMode);
-    } catch {
-      // Ignore storage write errors
-    }
-  };
 
   const handleToggleLatin = () => {
     playGameSfx('tap');
@@ -459,9 +430,7 @@ export function IqroReaderView({
             <section
               ref={bookSectionRef}
               aria-label={`Halaman Buku ${levelData.title}`}
-              className={`relative border-2 border-[#D6E2DA] rounded-2xl overflow-hidden scroll-mt-16 ${
-                layoutMode === 'printed' ? 'bg-[#FCFDFB]' : 'bg-white'
-              }`}
+              className="relative bg-[#FCFDFB] border-2 border-[#D6E2DA] rounded-2xl overflow-hidden scroll-mt-16"
             >
               {/* Clean Topic Header Row */}
               <div className="px-4 sm:px-5 pt-4 pb-2 flex items-center justify-between gap-2">
@@ -478,57 +447,20 @@ export function IqroReaderView({
                 <div
                   dir="rtl"
                   lang="ar"
-                  className={`rounded-xl py-2 sm:py-2.5 px-4 text-center font-mushaf text-2xl sm:text-4xl text-[#0D6E52] ${
-                    layoutMode === 'printed'
-                      ? 'bg-[#F2F8F5] border-2 border-double border-[#0D6E52]/35'
-                      : 'bg-[#ECF6F2] border border-[#0D6E52]/20 font-bold'
-                  }`}
+                  className="rounded-xl py-1.5 sm:py-2 px-3.5 text-center font-mushaf text-xl sm:text-[26px] leading-[1.7] text-[#0D6E52] bg-[#F2F8F5] border-2 border-double border-[#0D6E52]/35"
                 >
                   {currentPage.topicArabic}
                 </div>
               </div>
 
-              {/* Reading Toolbar: Printed/Cards Mode Switch + No-Latin Toggle + Tandai Sulit + Shuffle */}
+              {/* Reading Toolbar: Latin Toggle + Tandai Sulit + Shuffle */}
               <div className="px-4 sm:px-5 pt-1 pb-1.5 flex flex-wrap items-center justify-between gap-1.5">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  {/* Segmented Mode Switcher: Buku Cetak | Kartu */}
-                  <div
-                    role="group"
-                    aria-label="Mode tampilan halaman Iqro"
-                    className="inline-flex items-center p-0.5 rounded-lg bg-[#EFF4F1] border border-[#DCE5DF]"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => handleChangeLayoutMode('printed')}
-                      aria-pressed={layoutMode === 'printed'}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
-                        layoutMode === 'printed'
-                          ? 'bg-white text-[#0D6E52] shadow-xs'
-                          : 'text-[#4B5E56] hover:text-[#13221C]'
-                      }`}
-                    >
-                      <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>Buku Cetak</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleChangeLayoutMode('cards')}
-                      aria-pressed={layoutMode === 'cards'}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
-                        layoutMode === 'cards'
-                          ? 'bg-white text-[#0D6E52] shadow-xs'
-                          : 'text-[#4B5E56] hover:text-[#13221C]'
-                      }`}
-                    >
-                      <LayoutGrid className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>Kartu</span>
-                    </button>
-                  </div>
-
                   <button
                     type="button"
                     onClick={handleToggleLatin}
                     aria-pressed={showLatin}
+                    aria-label={showLatin ? 'Sembunyikan tulisan Latin' : 'Tampilkan tulisan Latin'}
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                       showLatin
                         ? 'bg-[#ECF6F2] border-[#0D6E52]/40 text-[#0D6E52]'
@@ -540,7 +472,7 @@ export function IqroReaderView({
                     ) : (
                       <EyeOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     )}
-                    <span>{showLatin ? 'Latin: Aktif' : 'Latin: Mati'}</span>
+                    <span>Latin</span>
                   </button>
 
                   {onToggleWeakTile && (
@@ -593,16 +525,13 @@ export function IqroReaderView({
                 </div>
               </div>
 
-              {/* ==================================================================== */}
-              {/* MODE 1: PRINTED IQRO BOOK SHEET (QUL MUSHAF STYLE + KARAOKE CURSOR) */}
-              {/* ==================================================================== */}
-              {layoutMode === 'printed' ? (
-                <div
-                  key={`printed-${levelData.level}-${currentPage.pageNumber}-${isShuffled ? 'shuf' : 'ord'}`}
-                  className={`px-3.5 sm:px-5 py-2.5 sm:py-3 transition-shadow ${
-                    coachmarkStep === 1 ? 'ring-2 ring-inset ring-[#0D6E52] bg-[#F4FBF8]/50' : ''
-                  }`}
-                >
+              {/* Printed Iqro Book Sheet (QUL Mushaf Style + Karaoke Cursor) */}
+              <div
+                key={`printed-${levelData.level}-${currentPage.pageNumber}-${isShuffled ? 'shuf' : 'ord'}`}
+                className={`px-3.5 sm:px-5 py-2.5 sm:py-3 transition-shadow ${
+                  coachmarkStep === 1 ? 'ring-2 ring-inset ring-[#0D6E52] bg-[#F4FBF8]/50' : ''
+                }`}
+              >
                   {/* Classic Double-Hairline Printed Book Frame */}
                   <div className="rounded-xl border border-[#CBD8CF] bg-[#FCFDFB] p-1">
                     <div className="rounded-lg border border-[#E4ECE6] overflow-hidden">
@@ -631,7 +560,7 @@ export function IqroReaderView({
                                 type="button"
                                 onClick={() => handleTileClick(item)}
                                 aria-label={`Baris ${idx + 1}: ${item.letterName}, dibaca ${item.transliteration}`}
-                                className={`relative w-full text-right px-3.5 sm:px-5 py-3 sm:py-3.5 min-h-[64px] flex items-center justify-between gap-3 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0D6E52] ${
+                                className={`relative w-full text-right px-3 sm:px-4 py-2 sm:py-2.5 min-h-[50px] flex items-center justify-between gap-2.5 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0D6E52] ${
                                   shouldShake ? 'animate-tile-shake' : ''
                                 } ${
                                   isWrong
@@ -677,10 +606,10 @@ export function IqroReaderView({
                                   <span
                                     dir="rtl"
                                     lang="ar"
-                                    className={`block font-mushaf select-none ${
+                                    className={`block font-mushaf select-none leading-[1.8] ${
                                       item.arabic.length > 24
-                                        ? 'text-[23px] sm:text-[31px]'
-                                        : 'text-[27px] sm:text-[36px]'
+                                        ? 'text-[19px] sm:text-[24px]'
+                                        : 'text-[22px] sm:text-[28px]'
                                     }`}
                                   >
                                     {item.arabic}
@@ -732,7 +661,7 @@ export function IqroReaderView({
                                     type="button"
                                     onClick={() => handleTileClick(item)}
                                     aria-label={`Dengarkan ${item.letterName} dibaca ${item.transliteration}`}
-                                    className={`relative flex flex-col items-center justify-center px-1.5 sm:px-3 min-h-[62px] sm:min-h-[82px] py-2 sm:py-3 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0D6E52] ${
+                                    className={`relative flex flex-col items-center justify-center px-1.5 sm:px-2.5 min-h-[48px] sm:min-h-[60px] py-1.5 sm:py-2 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0D6E52] ${
                                       shouldShake ? 'animate-tile-shake' : ''
                                     } ${
                                       isWrong
@@ -767,10 +696,12 @@ export function IqroReaderView({
 
                                     <span
                                       lang="ar"
-                                      className={`font-mushaf select-none text-center leading-[1.9] ${
-                                        item.arabic.length >= 7
-                                          ? 'text-[27px] sm:text-[38px]'
-                                          : 'text-[33px] sm:text-[46px]'
+                                      className={`font-mushaf select-none text-center leading-[1.65] ${
+                                        item.arabic.length >= 10
+                                          ? 'text-[17px] sm:text-[22px]'
+                                          : item.arabic.length >= 7
+                                          ? 'text-[20px] sm:text-[26px]'
+                                          : 'text-[24px] sm:text-[32px]'
                                       }`}
                                     >
                                       {item.arabic}
@@ -779,7 +710,7 @@ export function IqroReaderView({
                                     {showLatin && (
                                       <span
                                         dir="ltr"
-                                        className={`-mt-1 text-[11px] sm:text-xs font-bold tracking-wide ${
+                                        className={`-mt-0.5 text-[10px] sm:text-[11px] font-bold tracking-wide ${
                                           isWrong ? 'text-[#B91C1C]' : 'text-[#0D6E52]'
                                         }`}
                                       >
@@ -814,207 +745,6 @@ export function IqroReaderView({
                     </span>
                   </div>
                 </div>
-              ) : (
-                /* ================================================================== */
-                /* MODE 2: TACTILE CARD GRID (PRESERVED WITH KARAOKE STATUS SUPPORT)  */
-                /* ================================================================== */
-                <div
-                  key={`grid-${levelData.level}-${currentPage.pageNumber}-${isShuffled ? 'shuf' : 'ord'}`}
-                  className={`px-4 sm:px-5 py-3 space-y-2.5 sm:space-y-3 transition-shadow ${
-                    coachmarkStep === 1 ? 'ring-2 ring-inset ring-[#0D6E52] bg-[#F4FBF8]/50' : ''
-                  }`}
-                >
-                  {isFullWidthPage ? (
-                    <div className="space-y-2.5">
-                      {displayedFlatTiles.map((item, idx) => {
-                        const isSelected = selectedTile.id === item.id;
-                        const isPracticed = tappedTileIds.includes(item.id);
-                        const isWeak = weakItemIds.includes(item.id);
-                        const wordState = karaoke.wordStates[item.id] ?? 'pending';
-                        const isKaraokeCursor =
-                          karaoke.isHudOpen &&
-                          karaoke.cursorIndex === idx &&
-                          karaoke.status !== 'completed';
-                        const isWrong = wordState === 'wrong';
-                        const isCorrect = wordState === 'correct';
-                        const shouldShake = karaoke.shakeTileId === item.id;
-
-                        return (
-                          <button
-                            key={`${item.id}-${shouldShake ? karaoke.shakeNonce : 0}`}
-                            ref={(el) => {
-                              tileButtonRefs.current[item.id] = el;
-                            }}
-                            type="button"
-                            onClick={() => handleTileClick(item)}
-                            aria-label={`Dengarkan ${item.letterName} dibaca ${item.transliteration}`}
-                            className={`game-tile relative w-full flex flex-col items-center justify-center rounded-xl sm:rounded-2xl px-4 sm:px-6 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0D6E52] ${
-                              shouldShake ? 'animate-tile-shake' : ''
-                            } ${
-                              showLatin
-                                ? 'py-3.5 sm:py-4'
-                                : 'py-4 sm:py-5 min-h-[68px] sm:min-h-[82px]'
-                            } ${
-                              isWrong
-                                ? 'bg-[#FEF2F2] border-[#DC2626] border-b-[#B91C1C] text-[#B91C1C]'
-                                : isKaraokeCursor || isSelected
-                                ? 'bg-[#0D6E52] border-[#094D39] border-b-[#073B2B] text-white'
-                                : isCorrect || isPracticed
-                                ? 'bg-[#ECF6F2] border-[#86C5B0] border-b-[#57A68C] text-[#13221C]'
-                                : 'bg-white border-[#CBD7CF] border-b-[#B5C6BC] text-[#13221C] hover:bg-[#F9FCFA]'
-                            }`}
-                          >
-                            {isWeak && (
-                              <span
-                                aria-label="Ditandai sulit"
-                                className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-2.5 h-2.5 rounded-full bg-[#D99B26]"
-                              />
-                            )}
-                            {isWrong ? (
-                              <span
-                                aria-label="Salah baca"
-                                className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 text-[#DC2626]"
-                              >
-                                <AlertCircle className="w-4 h-4" />
-                              </span>
-                            ) : isCorrect || isPracticed ? (
-                              <span
-                                aria-hidden="true"
-                                className={`absolute top-2.5 left-2.5 sm:top-3 sm:left-3 w-5 h-5 rounded-full flex items-center justify-center ${
-                                  isKaraokeCursor || isSelected
-                                    ? 'bg-white/20 text-white'
-                                    : 'bg-[#0D6E52] text-white'
-                                }`}
-                              >
-                                <Check className="w-3 h-3" />
-                              </span>
-                            ) : null}
-                            <span
-                              dir="rtl"
-                              lang="ar"
-                              className={`font-mushaf leading-relaxed select-none text-center w-full pl-5 pr-2 ${
-                                item.arabic.length > 24
-                                  ? 'text-[23px] sm:text-3xl'
-                                  : 'text-[27px] sm:text-4xl'
-                              }`}
-                            >
-                              {item.arabic}
-                            </span>
-                            {showLatin && (
-                              <span
-                                dir="ltr"
-                                className={`mt-1 text-xs sm:text-sm font-bold tracking-wide text-center ${
-                                  isWrong
-                                    ? 'text-[#B91C1C]'
-                                    : isKaraokeCursor || isSelected
-                                    ? 'text-[#D1FAE5]'
-                                    : 'text-[#0D6E52]'
-                                }`}
-                              >
-                                {item.transliteration}
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    displayedRows.map((row, rowIdx) => (
-                      <div
-                        key={`row-${currentPage.pageNumber}-${rowIdx}`}
-                        dir="rtl"
-                        className="grid grid-cols-3 gap-2 sm:gap-3"
-                      >
-                        {row.map((item) => {
-                          const flatIdx = tileIndexById.get(item.id) ?? 0;
-                          const isSelected = selectedTile.id === item.id;
-                          const isPracticed = tappedTileIds.includes(item.id);
-                          const isWeak = weakItemIds.includes(item.id);
-                          const wordState = karaoke.wordStates[item.id] ?? 'pending';
-                          const isKaraokeCursor =
-                            karaoke.isHudOpen &&
-                            karaoke.cursorIndex === flatIdx &&
-                            karaoke.status !== 'completed';
-                          const isWrong = wordState === 'wrong';
-                          const isCorrect = wordState === 'correct';
-                          const shouldShake = karaoke.shakeTileId === item.id;
-
-                          return (
-                            <button
-                              key={`${item.id}-${shouldShake ? karaoke.shakeNonce : 0}`}
-                              ref={(el) => {
-                                tileButtonRefs.current[item.id] = el;
-                              }}
-                              type="button"
-                              onClick={() => handleTileClick(item)}
-                              aria-label={`Dengarkan ${item.letterName} dibaca ${item.transliteration}`}
-                              className={`game-tile relative flex flex-col items-center justify-center rounded-xl sm:rounded-2xl px-1.5 sm:px-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0D6E52] ${
-                                shouldShake ? 'animate-tile-shake' : ''
-                              } ${
-                                showLatin
-                                  ? 'py-3 sm:py-5'
-                                  : 'py-3.5 sm:py-6 min-h-[70px] sm:min-h-[100px]'
-                              } ${
-                                isWrong
-                                  ? 'bg-[#FEF2F2] border-[#DC2626] border-b-[#B91C1C] text-[#B91C1C]'
-                                  : isKaraokeCursor || isSelected
-                                  ? 'bg-[#0D6E52] border-[#094D39] border-b-[#073B2B] text-white'
-                                  : isCorrect || isPracticed
-                                  ? 'bg-[#ECF6F2] border-[#86C5B0] border-b-[#57A68C] text-[#13221C]'
-                                  : 'bg-white border-[#CBD7CF] border-b-[#B5C6BC] text-[#13221C] hover:bg-[#F9FCFA]'
-                              }`}
-                            >
-                              {isWeak && (
-                                <span
-                                  aria-label="Ditandai sulit"
-                                  className="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 w-2.5 h-2.5 rounded-full bg-[#D99B26]"
-                                />
-                              )}
-                              {isWrong ? (
-                                <AlertCircle
-                                  aria-label="Salah baca"
-                                  className="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 w-4 h-4 text-[#DC2626]"
-                                />
-                              ) : isCorrect || isPracticed ? (
-                                <span
-                                  aria-hidden="true"
-                                  className={`absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center ${
-                                    isKaraokeCursor || isSelected
-                                      ? 'bg-white/20 text-white'
-                                      : 'bg-[#0D6E52] text-white'
-                                  }`}
-                                >
-                                  <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                                </span>
-                              ) : null}
-                              <span
-                                lang="ar"
-                                className="font-mushaf text-[30px] sm:text-5xl leading-tight select-none"
-                              >
-                                {item.arabic}
-                              </span>
-                              {showLatin && (
-                                <span
-                                  dir="ltr"
-                                  className={`mt-1 text-xs sm:text-sm font-bold tracking-wide ${
-                                    isWrong
-                                      ? 'text-[#B91C1C]'
-                                      : isKaraokeCursor || isSelected
-                                      ? 'text-[#D1FAE5]'
-                                      : 'text-[#0D6E52]'
-                                  }`}
-                                >
-                                  {item.transliteration}
-                                </span>
-                              )}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    ))
-                  )}
-                </div>
-              )}
 
               {/* Bottom Book Page Mission Controls */}
               <div className="px-4 sm:px-5 py-3.5 border-t border-[#E8EEEA] bg-[#FBFDFB] flex flex-wrap items-center justify-between gap-2.5">

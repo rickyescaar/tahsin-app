@@ -387,7 +387,7 @@ export function useRecitationKaraoke({
     );
   }, [ensureWhisperWorker]);
 
-  const startBrowserEngine = useCallback(() => {
+  const startBrowserEngine = useCallback(async () => {
     const Ctor = getSpeechRecognitionCtor();
     if (!Ctor) {
       setErrorMessage(
@@ -396,6 +396,30 @@ export function useRecitationKaraoke({
       setStatus('error');
       sessionActiveRef.current = false;
       return;
+    }
+
+    // Trigger native microphone permission dialog first so Chrome/Safari prompts reliably
+    if (typeof navigator !== 'undefined' && navigator.mediaDevices?.getUserMedia) {
+      try {
+        const probeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        for (const track of probeStream.getTracks()) {
+          track.stop();
+        }
+        if (!sessionActiveRef.current) return;
+      } catch (err) {
+        if (!sessionActiveRef.current) return;
+        const errName = err instanceof DOMException ? err.name : '';
+        if (errName === 'NotFoundError' || errName === 'DevicesNotFoundError') {
+          setErrorMessage('Mikrofon tidak terdeteksi di perangkat ini.');
+        } else {
+          setErrorMessage(
+            'Izin mikrofon diblokir. Klik ikon gembok/mikrofon di bilah alamat browser lalu pilih Izinkan, atau buka aplikasi di tab baru.'
+          );
+        }
+        sessionActiveRef.current = false;
+        setStatus('error');
+        return;
+      }
     }
 
     const startInstance = () => {
@@ -434,7 +458,9 @@ export function useRecitationKaraoke({
           return;
         }
         if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-          setErrorMessage('Izin mikrofon ditolak. Aktifkan izin mikrofon di browser Anda.');
+          setErrorMessage(
+            'Layanan suara bawaan browser diblokir di frame ini. Gunakan mode Tarteel AI Offline atau buka di tab baru.'
+          );
           sessionActiveRef.current = false;
           setStatus('error');
           return;
@@ -463,7 +489,7 @@ export function useRecitationKaraoke({
       try {
         rec.start();
       } catch {
-        setErrorMessage('Mikrofon sedang digunakan proses lain. Coba ketuk Mulai lagi.');
+        setErrorMessage('Mikrofon sedang digunakan proses lain. Coba ketuk tombol mikrofon lagi.');
         sessionActiveRef.current = false;
         setStatus('error');
       }
@@ -563,8 +589,15 @@ export function useRecitationKaraoke({
         setStatus('listening');
         setFeedbackMessage('Menyimak dengan Tarteel Offline. Baca lalu beri jeda singkat.');
       }
-    } catch {
-      setErrorMessage('Izin mikrofon ditolak atau perangkat audio tidak ditemukan.');
+    } catch (err) {
+      const errName = err instanceof DOMException ? err.name : '';
+      if (errName === 'NotFoundError' || errName === 'DevicesNotFoundError') {
+        setErrorMessage('Mikrofon tidak terdeteksi di perangkat ini.');
+      } else {
+        setErrorMessage(
+          'Izin mikrofon diblokir. Klik ikon gembok/mikrofon di bilah alamat browser lalu pilih Izinkan, kemudian muat ulang.'
+        );
+      }
       sessionActiveRef.current = false;
       setStatus('error');
       cleanupAudioCapture();
@@ -602,7 +635,7 @@ export function useRecitationKaraoke({
       );
 
       if (targetEngine === 'browser') {
-        startBrowserEngine();
+        void startBrowserEngine();
       } else {
         void startWhisperEngine();
       }

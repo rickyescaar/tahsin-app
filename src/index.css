@@ -24,7 +24,7 @@
 
 .font-mushaf {
   font-family: var(--font-mushaf);
-  line-height: 2.15;
+  line-height: 1.85;
   letter-spacing: 0;
   font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1;
 }

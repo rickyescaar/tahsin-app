@@ -188,10 +188,10 @@ export function BookshelfCarouselView({
       {/* Compact Bookshelf Header */}
       <div className="text-center space-y-1">
         <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#13221C]">
-          Pilih Jilid Tahsin
+          Swipe untuk memilih buku
         </h1>
         <p className="text-xs sm:text-sm text-[#5B7067] font-mono-tabular">
-          Geser buku untuk memilih · {completedVolumesCount}/6 jilid tuntas
+          {completedVolumesCount}/6 jilid tuntas
         </p>
       </div>
 

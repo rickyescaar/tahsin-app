@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
 import { Award, X } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
 import { auth, googleProvider } from './firebase';
 import { ACHIEVEMENTS } from './data/iqroCurriculum';
 import {
@@ -51,8 +52,10 @@ import { ExamView } from './components/ExamView';
 import { DailyProgressView } from './components/DailyProgressView';
 import { ProfileAchievementsView } from './components/ProfileAchievementsView';
 import { AudioStudioView } from './components/AudioStudioView';
+import { SplashScreen } from './components/SplashScreen';
 
 export default function App() {
+  const [showSplash, setShowSplash] = useState(true);
   const [localState, setLocalState] = useState(() => loadLocalBundles());
   const [onboardingPhase, setOnboardingPhase] = useState<OnboardingPhase>(() =>
     loadOnboardingFlags().hasCompletedOnboarding ? 'app' : 'welcome'
@@ -553,26 +556,41 @@ export default function App() {
 
   const localProfilesList = Object.values(localState.bundles).map((b) => b.profile);
 
+  const handleDismissSplash = useCallback(() => {
+    setShowSplash(false);
+  }, []);
+
+  const splashOverlay = (
+    <AnimatePresence>
+      {showSplash && <SplashScreen key="tahsin-splash" onDone={handleDismissSplash} />}
+    </AnimatePresence>
+  );
+
   if (onboardingPhase !== 'app') {
     return (
-      <OnboardingFlow
-        phase={onboardingPhase}
-        initialName={activeProfile.displayName}
-        initialGoal={activeProfile.dailyGoalPages}
-        isAuthenticated={isAuthenticated}
-        authEmail={activeProfile.email}
-        authBusy={authBusy}
-        authNotice={authNotice}
-        onStartGuestSetup={() => setOnboardingPhase('setup')}
-        onBackToWelcome={() => setOnboardingPhase('welcome')}
-        onSignInGoogle={() => void handleSignInGoogle()}
-        onCompleteSetup={handleCompleteOnboardingSetup}
-      />
+      <>
+        {splashOverlay}
+        <OnboardingFlow
+          phase={onboardingPhase}
+          initialName={activeProfile.displayName}
+          initialGoal={activeProfile.dailyGoalPages}
+          isAuthenticated={isAuthenticated}
+          authEmail={activeProfile.email}
+          authBusy={authBusy}
+          authNotice={authNotice}
+          onStartGuestSetup={() => setOnboardingPhase('setup')}
+          onBackToWelcome={() => setOnboardingPhase('welcome')}
+          onSignInGoogle={() => void handleSignInGoogle()}
+          onCompleteSetup={handleCompleteOnboardingSetup}
+        />
+      </>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F9F7] text-[#13221C]">
+    <>
+      {splashOverlay}
+      <div className="min-h-screen flex flex-col bg-[#F7F9F7] text-[#13221C]">
       <TopNav
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
@@ -710,5 +728,6 @@ export default function App() {
         </div>
       </footer>
     </div>
+    </>
   );
 }

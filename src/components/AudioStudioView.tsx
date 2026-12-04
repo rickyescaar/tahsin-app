@@ -418,7 +418,7 @@ export function AudioStudioView({
               Studio Audio Pelafalan
             </h1>
             <p className="text-xs text-[#5B7067]">
-              Rekam atau unggah pengganti per 1 aset · Suara bawaan pria (ar-SA)
+              Rekam atau unggah pengganti per 1 aset · Suara bawaan Charon (Tajwid)
             </p>
           </div>
         </div>

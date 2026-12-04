@@ -1,6 +1,6 @@
 {
   "name": "Iqro Nurani",
   "description": "Aplikasi interaktif belajar membaca Al-Qur'an metode Buku Iqro' Jilid 1 hingga 6 dengan panduan pengucapan makharijul huruf, audio interaktif, ujian berbatas waktu, laporan progres harian, dan sistem profil serta pencapaian.",
-  "requestFramePermissions": [],
+  "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

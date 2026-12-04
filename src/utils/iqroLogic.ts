@@ -441,7 +441,7 @@ export function chunkIntoRows<T>(items: T[], columns: number = 3): T[][] {
 
 export function shouldUseFullWidthRows<T extends { arabic: string }>(
   rows: T[][],
-  charThreshold: number = 11
+  charThreshold: number = 15
 ): boolean {
   const flat = rows.flat();
   if (flat.length === 0) return false;

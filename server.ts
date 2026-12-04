@@ -301,24 +301,29 @@ async function createServer() {
   app.post('/api/tts', async (req, res) => {
     const arabicRaw = typeof req.body?.arabic === 'string' ? req.body.arabic.trim() : '';
     const slow = Boolean(req.body?.slow);
+    const styleHintRaw = typeof req.body?.styleHint === 'string' ? req.body.styleHint.trim() : '';
+    const styleHint = styleHintRaw.slice(0, 360);
+    const bypassCache = Boolean(req.body?.bypassCache);
 
     if (!arabicRaw || arabicRaw.length > 140) {
       res.status(400).json({ error: 'Teks Arab tidak valid atau terlalu panjang.' });
       return;
     }
 
-    const cacheKey = `${slow ? 'slow' : 'normal'}:${arabicRaw}`;
-    const cached = ttsCache.get(cacheKey);
-    if (cached) {
-      res.json({ audioBase64: cached, mimeType: 'audio/wav', cached: true });
-      return;
-    }
+    const cacheKey = `${slow ? 'slow' : 'normal'}:${styleHint ? styleHint + ':' : ''}${arabicRaw}`;
+    if (!bypassCache) {
+      const cached = ttsCache.get(cacheKey);
+      if (cached) {
+        res.json({ audioBase64: cached, mimeType: 'audio/wav', cached: true });
+        return;
+      }
 
-    const diskCached = await readDiskTtsCache(cacheKey);
-    if (diskCached) {
-      setCacheItem(cacheKey, diskCached);
-      res.json({ audioBase64: diskCached, mimeType: 'audio/wav', cached: true });
-      return;
+      const diskCached = await readDiskTtsCache(cacheKey);
+      if (diskCached) {
+        setCacheItem(cacheKey, diskCached);
+        res.json({ audioBase64: diskCached, mimeType: 'audio/wav', cached: true });
+        return;
+      }
     }
 
     if (!ttsAi) {
@@ -327,9 +332,11 @@ async function createServer() {
     }
 
     try {
-      const styleInstruction = slow
-        ? 'Clear, slow, deliberate Classical Arabic Quran teacher reciting single Hijaiyah syllables with exact makharijul huruf and precise vowel length'
-        : 'Clear, natural Classical Arabic Quran teacher reciting Arabic reading syllables with exact makharijul huruf and crisp harakat articulation';
+      const styleInstruction =
+        styleHint ||
+        (slow
+          ? 'Clear, slow, deliberate Classical Arabic Quran teacher reciting single Hijaiyah syllables with exact makharijul huruf and precise vowel length'
+          : 'Clear, natural Classical Arabic Quran teacher reciting Arabic reading syllables with exact makharijul huruf and crisp harakat articulation');
 
       const response = await ttsAi.models.generateContent({
         model: 'gemini-3.8-flash-lite-tts',
